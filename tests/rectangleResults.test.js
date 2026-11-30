@@ -24,7 +24,7 @@ test('overview renders FPS, pacing diagnostics, escaped failures, and missing sl
   const html = renderRectangleSection({
     a: { rectangles: {
       8000: { fps: 42.125, measurements: [{ framePacing: { p95Ms: 50 } }] },
-      64000: { fps: 0, error: '<script>crash</script>' },
+      64000: { fps: 0, error: '<script>crash</script> <SCRIPT>alert(1)</SCRIPT>' },
     } },
     b: {},
   }, ['a', 'b'], { a: '1.0' });
@@ -34,7 +34,8 @@ test('overview renders FPS, pacing diagnostics, escaped failures, and missing sl
   assert.match(html, /FAIL \(0 FPS\)/);
   assert.match(html, /p95Ms/);
   assert.match(html, /&lt;script&gt;crash&lt;\/script&gt;/);
-  assert.doesNotMatch(html, /<script>/);
+  assert.match(html, /&lt;SCRIPT&gt;alert\(1\)&lt;\/SCRIPT&gt;/);
+  assert.doesNotMatch(html, /<script>/i);
   assert.match(html, /<td>n\/a<\/td>/);
 });
 
