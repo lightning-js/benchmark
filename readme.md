@@ -39,8 +39,13 @@ reported separately and does not change the duration-based weighted score.
 
 The rectangle benchmark measures steady-state FPS while 4,000, 8,000, and
 16,000 seeded, mixed-size rectangles with a 1px black border and white fill
-move through a 1000x540 drawing area in a 1280x720 viewport, like the
-canvas-engines comparison. Each count is run as an independent slice with the
+move through a 1000x540 drawing area in a 1280x720 viewport. The moving-
+rectangles scene is inspired by the slaylines canvas-engines comparison
+(<https://github.com/slaylines/canvas-engines-comparison>,
+<https://benchmarks.slaylines.io>), which moves up to a million rectangles on
+a canvas; like that comparison we also record an FPSMeter-style smoothed rate
+(`meterFps`, smoothing factor 10) next to the raw callback FPS. Each count is
+run as an independent slice with the
 same generated positions and per-frame horizontal movement for every enabled
 framework. FPS counts each framework's render-frame/tick callback, not browser
 `requestAnimationFrame` callbacks. Each count has a 1-second warmup followed by
