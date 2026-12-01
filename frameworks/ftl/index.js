@@ -10,6 +10,7 @@ import { warmup } from '../../shared/utils/warmup.js';
 import { reportStartup } from '../../shared/utils/startup.js';
 import { run } from '../../shared/utils/run.js';
 import { runFtlRectangleBenchmark } from '../../shared/rectanglePlatformAdapters.js';
+import { runFtlImageBenchmark } from '../../shared/imagePlatformAdapters.js';
 
 const outlineShader = createShader(OutlineShader);
 outlineShader.width = 1;
@@ -47,7 +48,7 @@ const app = renderer({
     numImageWorkers: 0
   }
 });
-const { root, createElement, createText, signals, loadFont } = app;
+const { root, createElement, createText, createImage, signals, loadFont } = app;
 
 
 const colours = [
@@ -401,6 +402,8 @@ if (hash === 'memory') {
   runStartupBenchmark();
 } else if (hash === 'rectangles') {
   runFtlRectangleBenchmark({ app, root: rootNode, signals, createElement, RectShader: OutlineShader, createShader, rectShader: outlineShader });
+} else if (hash === 'images') {
+  runFtlImageBenchmark({ root, createElement, createImage });
 } else {
   runBenchmark();
 }

@@ -112,6 +112,51 @@ accepts `RECTANGLE_FRAMEWORKS=ftl,renderer` to select a subset and
 `RECTANGLE_SAMPLE_MS`, and `RECTANGLE_SAMPLES` adjust the sample timings (use
 short values for a smoke test, not for comparable performance results).
 
+## Image loading benchmark
+
+The image loading benchmark is included automatically in the **full benchmark
+run** (`npm start` / `npm run start:official`), right after the rectangle
+benchmark, and adds an image-loading section to the same HTML results overview.
+It is reported separately and does not change the duration-based weighted score.
+`--startup-only` skips it.
+
+Each framework loads local images and the slice ends when every
+texture-loaded/texture-failed event has fired. Images are served from
+`dist/images/` (the runner copies `shared/images/`, taken from
+`../renderer/examples/assets`, there before launching, so everything is local
+with no internet image variance). Every load uses a **unique URL** (a
+query-string suffix), so no framework texture cache or browser HTTP cache can
+serve a warm entry. Each framework loads **1, 5, 25 and 100 images** per slice,
+with **5 warmup loads** followed by 5 measured loads per count (like the other
+benchmarks, **6x CPU throttling** is applied before navigation). All framework
+apps/canvases are aligned to the same 1920x1080 size (the image runner uses a
+1920x1080 viewport to match), and loaded images are rendered on a
+non-overlapping grid across that area (each image gets its own cell, so
+nothing covers anything else). FTL places every image on the same z-layer
+(`zIndex: 0`) so they file into a single z-bucket and batch into one draw
+call per frame. The measured
+value is the wall-clock milliseconds from issuing the loads until the last
+texture-loaded event. Per
+framework the exit point is the framework's own load event: texture `loaded`
+(Lightning 3 renderer — the node event is suppressed for 1x1 textures, so keep
+assets larger than 1x1), texture `signals.loaded` (FTL), element `txLoaded`
+(Lightning 2) and `@loaded` (Blits).
+
+Results are saved as `results/images_<timestamp>.json` and printed as a
+table. Each framework runs in its own fresh browser process with a default
+timeout of 10 minutes (`IMAGE_TIMEOUT_MS`); a failure is recorded as an error
+and does not stop the remaining frameworks.
+
+For focused troubleshooting, `npm run images` (or `node index.js --images`)
+runs only the image suite and saves its raw JSON.
+
+Environment knobs: `IMAGE_FRAMEWORKS=ftl,renderer-local` selects frameworks,
+`IMAGE_COUNTS=1,5,25,100` selects counts, `IMAGE_WARMUPS` / `IMAGE_SAMPLES`
+adjust warmup/measured runs per count (use short values for a smoke test, not
+for comparable results), `IMAGE_ASSETS_DIR` overrides the local image source
+directory, and `IMAGE_BASE_URL` overrides the server root (default
+`http://localhost:8080`). Set `HEADLESS=true` to run Chromium headlessly.
+
 ## Why not use js-framework-benchmark
 
 Two reasons:

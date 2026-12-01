@@ -10,6 +10,7 @@ import { warmup } from '../../shared/utils/warmup';
 import { reportStartup } from '../../shared/utils/startup.js';
 import { run } from '../../shared/utils/run.js';
 import { runRectangleBenchmark } from '../../shared/rectangleBenchmark.js';
+import { runLightning2ImageBenchmark } from '../../shared/imagePlatformAdapters.js';
 
 // apply CSS styling
 const style = document.createElement('style');
@@ -82,6 +83,8 @@ export class App extends Lightning.Application {
         const hash = window.location.hash.substring(1);
         if (hash === 'rectangles') {
             this.runRectangleBenchmark();
+        } else if (hash === 'images') {
+            this.runImageBenchmark();
         } else if (hash === 'memory') {
             console.log('Running memory benchmark');
             this.createMemoryBenchmark();
@@ -91,6 +94,10 @@ export class App extends Lightning.Application {
         } else {
             this.runBenchmark();
         }
+    }
+
+    async runImageBenchmark() {
+        await runLightning2ImageBenchmark({ Lightning, app: this });
     }
 
     async runRectangleBenchmark() {

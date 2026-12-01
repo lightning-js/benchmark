@@ -20,6 +20,7 @@ import Blits from '@lightningjs/blits'
 import Benchmark from './pages/Benchmark.js'
 import Memory from './pages/Memory.js'
 import Rectangles from './pages/Rectangles.js'
+import Images from './pages/Images.js'
 import symbols from '@lightningjs/blits/symbols'
 import { setRenderer } from './perf.js'
 
@@ -37,6 +38,7 @@ export default Blits.Application({
     // cold-startup measurement instead of the throughput sequence.
     { path: '/startup', component: Benchmark },
     { path: '/rectangles', component: Rectangles },
+    { path: '/images', component: Images },
   ],
   hooks: {
     async ready() {

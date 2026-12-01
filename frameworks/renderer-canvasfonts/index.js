@@ -25,6 +25,7 @@ import { waitUntilIdle } from '../../shared/utils/waitUntilIdle.js';
 import { reportStartup } from '../../shared/utils/startup.js';
 import { run } from '../../shared/utils/run.js';
 import { runRendererRectangleBenchmark } from '../../shared/rectanglePlatformAdapters.js';
+import { runRendererImageBenchmark } from '../../shared/imagePlatformAdapters.js';
 
 const rectangleMode = window.location.hash === '#rectangles';
 const appHeight = rectangleMode ? 540 : 1080;
@@ -385,6 +386,8 @@ if (hash === 'memory') {
     runStartupBenchmark();
 } else if (hash === 'rectangles') {
     runRendererRectangleBenchmark(renderer, rootNode);
+} else if (hash === 'images') {
+    runRendererImageBenchmark(renderer, rootNode);
 } else {
     runBenchmark();
 }

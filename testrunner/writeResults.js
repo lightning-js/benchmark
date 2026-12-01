@@ -18,6 +18,7 @@
 import fs from 'fs';
 import { getOSInfo, getSystemInfo } from "./systemInfo.js";
 import { renderRectangleSection } from './rectangleResults.js';
+import { renderImageSection } from './imageResults.js';
 
 const indexHeader = `<!DOCTYPE html>
     <html lang="en">
@@ -81,6 +82,9 @@ const opsDescription = `
 
 const startupDescription = `
     <p>Startup is measured from navigation start to the first idle after rendering 1,000 nodes (fresh browser context per run, 6x CPU slowdown applied before navigation, so JS fetch/parse is included)</p>`;
+
+const imagesDescription = `
+    <p>Image loading: milliseconds from issuing the load until every texture-loaded event fired, loading 1 / 5 / 25 / 100 unique local images per slice (5 warmups + 5 samples per count, 6x CPU slowdown). Lower is better. Reported separately from the weighted operation score; expand a cell for per-sample details.</p>`;
 
 
 const opsSection = `
@@ -288,10 +292,11 @@ export const writeResults = (results, frameworkVersions, browserVersion) => {
         const hasStartup = frameworks.some(f => results[f].startup);
         const hasFileSize = frameworks.some(f => results[f].fileSize !== undefined);
         const hasRectangles = frameworks.some(f => results[f].rectangles);
+        const hasImages = frameworks.some(f => results[f].images);
 
         // write the results header with only the relevant descriptions
         fileStream.write(resultsHeader.replace('{{resultsDescription}}',
-            `${hasOps ? opsDescription : ''}${hasStartup ? startupDescription : ''}${hasRectangles ? '<p>Rectangle rendering: average callback FPS (higher is better), 6x CPU slowdown, 1000x540 drawing area. Reported separately from the weighted operation score; expand a cell for frame-pacing and failure details.</p>' : ''}`
+            `${hasOps ? opsDescription : ''}${hasStartup ? startupDescription : ''}${hasRectangles ? '<p>Rectangle rendering: average callback FPS (higher is better), 6x CPU slowdown, 1000x540 drawing area. Reported separately from the weighted operation score; expand a cell for frame-pacing and failure details.</p>' : ''}${hasImages ? imagesDescription : ''}`
         ));
 
         // write some html
@@ -375,6 +380,10 @@ export const writeResults = (results, frameworkVersions, browserVersion) => {
 
         if (hasRectangles) {
             sections.push(renderRectangleSection(results, frameworks, frameworkVersions));
+        }
+
+        if (hasImages) {
+            sections.push(renderImageSection(results, frameworks, frameworkVersions));
         }
 
         fileStream.write(table.replace('{{sections}}', sections.join('\n')));
