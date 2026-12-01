@@ -11,9 +11,10 @@
  * @param {FileSizeResultsObject} fileSizeResults - The file size results object.
  * @param {StartupResultsObject} [startupResults] - The startup results object.
  * @param {Object} [rectangleResults] - Raw rectangle slices per framework/count.
+ * @param {Object} [imageResults] - Raw image-loading slices per framework/count.
  * @returns {Object} - The processed and sorted results object.
  */
-export const processResults = (results, memoryResults, fileSizeResults, startupResults = {}, rectangleResults = {}) => {
+export const processResults = (results, memoryResults, fileSizeResults, startupResults = {}, rectangleResults = {}, imageResults = {}) => {
     const processedResults = {};
     const fastestTimes = {
         create: null,
@@ -108,6 +109,11 @@ export const processResults = (results, memoryResults, fileSizeResults, startupR
         // the duration-based weighted operation score or framework ordering.
         if (rectangleResults[f]) {
             processedResults[f].rectangles = rectangleResults[f];
+        }
+        // Image load times are reported independently as well, not mixed into
+        // the duration-based weighted operation score or framework ordering.
+        if (imageResults[f]) {
+            processedResults[f].images = imageResults[f];
         }
     });
 

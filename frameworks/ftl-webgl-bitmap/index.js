@@ -10,6 +10,7 @@ import { warmup } from '../../shared/utils/warmup.js';
 import { reportStartup } from '../../shared/utils/startup.js';
 import { run } from '../../shared/utils/run.js';
 import { runFtlRectangleBenchmark } from '../../shared/rectanglePlatformAdapters.js';
+import { runFtlImageBenchmark } from '../../shared/imagePlatformAdapters.js';
 
 const borderShader = createShader(BorderShader);
 borderShader.width = 1;
@@ -45,7 +46,7 @@ const app = renderer({
     numImageWorkers: 0,
   }
 });
-const { root, createElement, createText, signals, loadFont } = app;
+const { root, createElement, createText, createImage, signals, loadFont } = app;
 
 const fontLoadedPromise = loadFont('bitmap', {
   family: 'ArialBMF',
@@ -388,6 +389,8 @@ fontLoadedPromise.then(() => {
     runStartupBenchmark();
   } else if (hash === 'rectangles') {
     runFtlRectangleBenchmark({ app, root: rootNode, signals, createElement, RectShader: BorderShader, createShader, rectShader: borderShader });
+  } else if (hash === 'images') {
+    runFtlImageBenchmark({ root, createElement, createImage });
   } else {
     runBenchmark();
   }

@@ -29,6 +29,7 @@ import { processResults, processStartupResults } from "./testrunner/processResul
 import { writeResults } from "./testrunner/writeResults.js";
 import { getJavaScriptBundleSize } from "./testrunner/totalBundlefileSize.js";
 import { runRectangleBenchmarks } from "./testrunner/runRectangles.js";
+import { runImageBenchmarks } from "./testrunner/runImages.js";
 
 
 /**
@@ -48,6 +49,7 @@ if (args.includes('--results') || args.includes('-r')) {
  */
 const startupOnlyFlag = args.includes('--startup-only');
 const rectanglesOnlyFlag = args.includes('--rectangles');
+const imagesOnlyFlag = args.includes('--images');
 
 /**
  * Checks if the './dist' directory exists.
@@ -114,6 +116,8 @@ const lookupFrameworkVersion = (dir) => {
  */
 const dirs = fs.readdirSync('./dist', { withFileTypes: true })
     .filter(dirent => dirent.isDirectory())
+    // skip non-framework dirs such as dist/images (benchmark image assets)
+    .filter(dirent => fs.existsSync(`./dist/${dirent.name}/index.html`))
     .map(dirent => dirent.name);
 
 /**
@@ -165,6 +169,7 @@ let fileSizeResults = null;
 */
 let startupResults = null;
 const rectangleResults = {};
+const imageResults = {};
 let idx = 0;
 
 /**
@@ -175,6 +180,11 @@ console.log('Browser version:', browserVersion);
 
 if (rectanglesOnlyFlag) {
     await runRectangleBenchmarks(dirs, browserVersion);
+    process.exit(0);
+}
+
+if (imagesOnlyFlag) {
+    await runImageBenchmarks(dirs, browserVersion);
     process.exit(0);
 }
 
@@ -236,6 +246,10 @@ const run = async (dir) => {
         console.log(`Running rectangle rendering benchmarks for ${dir}...`);
         const frameworkRectangles = await runRectangleBenchmarks([dir], browserVersion);
         Object.assign(rectangleResults, frameworkRectangles.results);
+
+        console.log(`Running image loading benchmarks for ${dir}...`);
+        const frameworkImages = await runImageBenchmarks([dir], browserVersion);
+        Object.assign(imageResults, frameworkImages.results);
     }
 
     idx++;
@@ -279,7 +293,7 @@ const run = async (dir) => {
             return;
         }
 
-        const processedResults = processResults(results, memoryResults, fileSizeResults, startupResults, rectangleResults);
+        const processedResults = processResults(results, memoryResults, fileSizeResults, startupResults, rectangleResults, imageResults);
         console.log('All benchmarks done!');
         console.log('Processed results:');
         console.log(processedResults);

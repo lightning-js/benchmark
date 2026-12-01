@@ -8,6 +8,7 @@ import { warmup } from '../../shared/utils/warmup.js';
 import { reportStartup } from '../../shared/utils/startup.js';
 import { run } from '../../shared/utils/run.js';
 import { runFtlRectangleBenchmark } from '../../shared/rectanglePlatformAdapters.js';
+import { runFtlImageBenchmark } from '../../shared/imagePlatformAdapters.js';
 
 const canvas = document.querySelector('canvas')
 if (window.location.hash === '#rectangles') {
@@ -34,7 +35,7 @@ const app = renderer({
     maxTextureCount: 4096,
   }
 });
-const { root, createElement, createText, signals } = app;
+const { root, createElement, createText, createImage, signals } = app;
 
 const colours = [
   [1.0, 0.0, 0.0, 1.0], // red
@@ -366,6 +367,8 @@ if (hash === 'memory') {
   runStartupBenchmark();
 } else if (hash === 'rectangles') {
   runFtlRectangleBenchmark({ app, root: rootNode, signals, createElement });
+} else if (hash === 'images') {
+  runFtlImageBenchmark({ root, createElement, createImage });
 } else {
   runBenchmark();
 }
