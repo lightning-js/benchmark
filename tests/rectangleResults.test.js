@@ -44,6 +44,29 @@ test('reports without rectangle data retain their original result shape', () => 
   assert.equal(Object.hasOwn(result.a, 'rectangles'), false);
 });
 
+test('FPS colors use the best valid FPS in each row, with higher being better', () => {
+  const frameworks = ['a', 'b', 'c', 'd', 'failed', 'missing', 'invalid', 'zero'];
+  const results = Object.fromEntries(frameworks.map((framework, index) => [framework, {
+    rectangles: {
+      8000: index < 4 ? { fps: [120, 60, 40, 30][index] }
+        : index === 4 ? { fps: 1000, error: 'crash' }
+        : index === 6 ? { fps: NaN } : index === 7 ? { fps: 0 } : undefined,
+      16000: { fps: 10 },
+    },
+  }]));
+  const html = renderRectangleSection(results, frameworks);
+  const rows = [...html.matchAll(/<tr><th>[^<]+ moving rectangles<\/th>(.*?)<\/tr>/gs)];
+  const cells = [...rows[0][1].matchAll(/<td\b[^>]*>/g)].map(([cell]) => cell);
+  for (const [index, color] of ['99, 191, 124', '255, 236, 132', '252, 171, 120', '249, 105, 108', '249, 105, 108'].entries()) {
+    assert.ok(cells[index].includes(`background-color: rgb(${color})`), cells[index]);
+  }
+  assert.equal(cells[5], '<td>');
+  assert.equal(cells[6], '<td>');
+  assert.ok(cells[7].includes('background-color: rgb(249, 105, 108)'));
+  assert.equal((rows[1][1].match(/background-color: rgb\(99, 191, 124\)/g) || []).length, frameworks.length);
+  assert.doesNotMatch(html, /rgb\([^)]*(NaN|Infinity)/);
+});
+
 test('full HTML overview includes rectangles beside the existing benchmark sections', async () => {
   const browser = `rectangle-report-test-${process.pid}-${Date.now()}`;
   const results = processResults(

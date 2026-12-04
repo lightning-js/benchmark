@@ -63,3 +63,35 @@ test('full HTML overview includes image loading beside the existing benchmark se
     await fs.unlink(`./results/${filename}`);
   }
 });
+
+test('image colors use the best valid time in each row, with lower being better', () => {
+  const frameworks = ['a', 'b', 'c', 'd', 'failed', 'missing', 'invalid'];
+  const results = Object.fromEntries(frameworks.map((framework, index) => [framework, {
+    images: {
+      1: index < 4 ? { averageMs: [5, 10, 15, 20][index], minMs: 1 }
+        : index === 4 ? { averageMs: 1, error: 'crash' }
+        : index === 6 ? { averageMs: NaN } : undefined,
+      5: { averageMs: 100, minMs: 100 },
+    },
+  }]));
+  const html = renderImageSection(results, frameworks);
+  const rows = [...html.matchAll(/<tr><th>[^<]+ images?<\/th>(.*?)<\/tr>/gs)];
+  const cells = [...rows[0][1].matchAll(/<td\b[^>]*>/g)].map(([cell]) => cell);
+  for (const [index, color] of ['99, 191, 124', '255, 236, 132', '252, 171, 120', '249, 105, 108', '249, 105, 108'].entries()) {
+    assert.ok(cells[index].includes(`background-color: rgb(${color})`), cells[index]);
+  }
+  assert.equal(cells[5], '<td>');
+  assert.equal(cells[6], '<td>');
+  assert.equal((rows[1][1].match(/background-color: rgb\(99, 191, 124\)/g) || []).length, frameworks.length);
+  assert.doesNotMatch(html, /rgb\([^)]*(NaN|Infinity)/);
+});
+
+test('zero image times remain green without producing invalid colors', () => {
+  const html = renderImageSection({
+    a: { images: { 1: { averageMs: 0, minMs: 0 } } },
+    b: { images: { 1: { averageMs: 5, minMs: 5 } } },
+  }, ['a', 'b']);
+  assert.match(html, /background-color: rgb\(99, 191, 124\)[^>]*><details><summary>0\.00ms/);
+  assert.match(html, /background-color: rgb\(249, 105, 108\)[^>]*><details><summary>5\.00ms/);
+  assert.doesNotMatch(html, /rgb\([^)]*(NaN|Infinity)/);
+});
