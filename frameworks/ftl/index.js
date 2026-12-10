@@ -45,7 +45,7 @@ const app = renderer({
     uploadBudgetMs: 1000,
     maxTextureCount: 4096,
     maxPoolSize: 20000,
-    numImageWorkers: 0
+    numImageWorkers: 1
   }
 });
 const { root, createElement, createText, createImage, signals, loadFont } = app;
