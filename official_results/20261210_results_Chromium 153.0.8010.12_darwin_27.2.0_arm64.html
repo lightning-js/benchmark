@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Lightning JS Framework benchmark</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            th, td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+            th {
+                background-color: #f2f2f2;
+            }
+            h2 {
+                margin: 0;
+            }
+            p {
+                margin: 0;
+            }
+            div {
+                padding: 10px;
+            }
+            span {
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body><div>
+    <h2>Results for Lightning JS Framework benchmark</h2>
+    <p>The benchmark was run on <span>darwin 27.2.0 arm64</span> on a <span>Apple M3 Max 14 and 36.00 GB memory</span></p>
+    <p>Tests where executed on browser version: <span id="browserVersion">Chromium 153.0.8010.12</span> using PlayWright</p>
+</div><div>
+    <h2>Results</h2>
+    
+    <p>Tests are run by executing an operation and waiting for the WebGL rennder to be Idle</p>
+    <p>Results are the time in milliseconds to execute the operation</p>
+    <p>All operations are executed on 6x CPU slowdown</p>
+    <p>Startup is measured from navigation start to the first idle after rendering 1,000 nodes (fresh browser context per run, 6x CPU slowdown applied before navigation, so JS fetch/parse is included)</p><p>Rectangle rendering: average callback FPS (higher is better), 6x CPU slowdown, 1000x540 drawing area. Reported separately from the weighted operation score; expand a cell for frame-pacing and failure details.</p>
+    <p>Image loading: milliseconds from issuing the load until every texture-loaded event fired, loading 1 / 5 / 25 / 100 unique local images per slice (5 warmups + 5 samples per count, 6x CPU slowdown). Lower is better. Reported separately from the weighted operation score; expand a cell for per-sample details.</p>
+</div><table>
+
+    <thead>
+        <tr>
+            <th>
+                <b>Name</b>
+                <br>
+                Duration for...
+            </th>
+            <th>ftl 0.17.0</th><th>ftl-webgl-bitmap 0.17.0</th><th>renderer 3.15.0</th><th>blits 2.18.0</th><th>ftl-canvas 0.17.0</th><th>ftl-canvas-bitmap 0.17.0</th><th>renderer-canvasfonts 3.15.0</th><th>lightning2 2.20.5</th><th>lightning2-core 2.20.5</th>
+        </tr>
+
+    </thead>
+    <tbody>
+        <tr>
+            <th>
+                <b>create rows</b>
+                <div>creating 1,000 nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">25.54ms ±5.30 (1.00)</td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">25.48ms ±5.50 (1.00)</td><td style="background-color: rgb(147, 205, 126); color: rgb(0, 0, 0);">38.70ms ±5.10 (1.31)</td><td style="background-color: rgb(177, 214, 128); color: rgb(0, 0, 0);">48.04ms ±7.20 (1.50)</td><td style="background-color: rgb(252, 178, 121); color: rgb(0, 0, 0);">133.68ms ±71.20 (2.89)</td><td style="background-color: rgb(249, 108, 109); color: rgb(0, 0, 0);">218.58ms ±20.00 (3.96)</td><td style="background-color: rgb(253, 190, 124); color: rgb(0, 0, 0);">120.58ms ±7.50 (2.70)</td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);">271.48ms ±180.30 (4.55)</td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);">269.42ms ±186.10 (4.52)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>replace all rows</b>
+                <div>updating all 1,000 nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">22.32ms ±4.40 (1.00)</td><td style="background-color: rgb(102, 192, 124); color: rgb(0, 0, 0);">23.04ms ±2.80 (1.02)</td><td style="background-color: rgb(147, 205, 126); color: rgb(0, 0, 0);">35.94ms ±16.90 (1.31)</td><td style="background-color: rgb(185, 216, 128); color: rgb(0, 0, 0);">48.78ms ±11.80 (1.55)</td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);">383.48ms ±83.50 (4.92)</td><td style="background-color: rgb(250, 134, 113); color: rgb(0, 0, 0);">215.88ms ±28.50 (3.56)</td><td style="background-color: rgb(253, 199, 125); color: rgb(0, 0, 0);">120.08ms ±12.50 (2.57)</td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);">761.64ms ±270.70 (7.22)</td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);">748.32ms ±273.20 (7.15)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>partial update rows</b>
+                <div>updating every 10th node for 1,000 nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">7.64ms ±1.00 (1.00)</td><td style="background-color: rgb(104, 192, 124); color: rgb(0, 0, 0);">8.06ms ±1.20 (1.03)</td><td style="background-color: rgb(255, 229, 131); color: rgb(0, 0, 0);">28.96ms ±15.40 (2.11)</td><td style="background-color: rgb(254, 221, 129); color: rgb(0, 0, 0);">31.88ms ±19.20 (2.23)</td><td style="background-color: rgb(251, 157, 117); color: rgb(0, 0, 0);">61.26ms ±10.90 (3.21)</td><td style="background-color: rgb(253, 198, 125); color: rgb(0, 0, 0);">41.72ms ±3.10 (2.59)</td><td style="background-color: rgb(253, 183, 122); color: rgb(0, 0, 0);">48.50ms ±15.30 (2.82)</td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);">91.24ms ±18.80 (4.01)</td><td style="background-color: rgb(249, 108, 108); color: rgb(0, 0, 0);">89.16ms ±13.40 (3.96)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>select row</b>
+                <div>selecting a node at random. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">6.70ms ±0.90 (1.00)</td><td style="background-color: rgb(101, 192, 124); color: rgb(0, 0, 0);">7.14ms ±1.30 (1.01)</td><td style="background-color: rgb(138, 202, 126); color: rgb(0, 0, 0);">21.46ms ±9.60 (1.25)</td><td style="background-color: rgb(145, 204, 126); color: rgb(0, 0, 0);">25.84ms ±13.70 (1.29)</td><td style="background-color: rgb(162, 209, 127); color: rgb(0, 0, 0);">40.20ms ±5.90 (1.41)</td><td style="background-color: rgb(141, 203, 126); color: rgb(0, 0, 0);">23.34ms ±3.60 (1.27)</td><td style="background-color: rgb(172, 212, 128); color: rgb(0, 0, 0);">50.72ms ±21.50 (1.47)</td><td style="background-color: rgb(160, 209, 127); color: rgb(0, 0, 0);">38.44ms ±6.00 (1.39)</td><td style="background-color: rgb(162, 209, 127); color: rgb(0, 0, 0);">39.80ms ±5.20 (1.40)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>swap rows</b>
+                <div>swapping 2 nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">6.58ms ±0.80 (1.00)</td><td style="background-color: rgb(100, 191, 124); color: rgb(0, 0, 0);">6.98ms ±1.30 (1.01)</td><td style="background-color: rgb(129, 200, 126); color: rgb(0, 0, 0);">25.46ms ±14.50 (1.19)</td><td style="background-color: rgb(131, 200, 126); color: rgb(0, 0, 0);">27.86ms ±6.80 (1.21)</td><td style="background-color: rgb(121, 197, 125); color: rgb(0, 0, 0);">18.48ms ±25.30 (1.14)</td><td style="background-color: rgb(126, 199, 125); color: rgb(0, 0, 0);">22.72ms ±2.10 (1.17)</td><td style="background-color: rgb(142, 204, 126); color: rgb(0, 0, 0);">43.40ms ±16.10 (1.28)</td><td style="background-color: rgb(138, 202, 126); color: rgb(0, 0, 0);">36.94ms ±3.40 (1.25)</td><td style="background-color: rgb(139, 203, 126); color: rgb(0, 0, 0);">37.90ms ±3.60 (1.26)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>remove row</b>
+                <div>removing a node. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">6.08ms ±0.20 (1.00)</td><td style="background-color: rgb(111, 195, 125); color: rgb(0, 0, 0);">7.02ms ±1.30 (1.08)</td><td style="background-color: rgb(205, 221, 129); color: rgb(0, 0, 0);">16.14ms ±17.00 (1.68)</td><td style="background-color: rgb(233, 230, 131); color: rgb(0, 0, 0);">19.60ms ±5.30 (1.86)</td><td style="background-color: rgb(129, 200, 126); color: rgb(0, 0, 0);">8.46ms ±1.10 (1.19)</td><td style="background-color: rgb(255, 232, 131); color: rgb(0, 0, 0);">23.72ms ±8.40 (2.06)</td><td style="background-color: rgb(255, 231, 131); color: rgb(0, 0, 0);">24.16ms ±21.30 (2.08)</td><td style="background-color: rgb(254, 207, 127); color: rgb(0, 0, 0);">32.84ms ±3.00 (2.44)</td><td style="background-color: rgb(254, 208, 127); color: rgb(0, 0, 0);">32.40ms ±2.40 (2.43)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>create many rows</b>
+                <div>creating 10,000 nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">111.20ms ±13.20 (1.00)</td><td style="background-color: rgb(255, 230, 131); color: rgb(0, 0, 0);">416.56ms ±15.40 (2.10)</td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">111.74ms ±9.50 (1.00)</td><td style="background-color: rgb(166, 210, 127); color: rgb(0, 0, 0);">211.02ms ±16.40 (1.43)</td><td style="background-color: rgb(254, 208, 127); color: rgb(0, 0, 0);">539.08ms ±31.90 (2.42)</td><td style="background-color: rgb(253, 193, 124); color: rgb(0, 0, 0);">639.42ms ±85.40 (2.66)</td><td style="background-color: rgb(153, 207, 127); color: rgb(0, 0, 0);">189.02ms ±20.50 (1.35)</td><td style="background-color: rgb(128, 199, 126); color: rgb(0, 0, 0);">151.20ms ±35.30 (1.19)</td><td style="background-color: rgb(157, 208, 127); color: rgb(0, 0, 0);">196.12ms ±12.90 (1.37)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>append rows</b>
+                <div>appending 1,000 nodes to 1,000 nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">16.28ms ±2.40 (1.00)</td><td style="background-color: rgb(223, 227, 130); color: rgb(0, 0, 0);">47.22ms ±1.20 (1.80)</td><td style="background-color: rgb(251, 154, 117); color: rgb(0, 0, 0);">139.06ms ±48.30 (3.25)</td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);">262.94ms ±62.00 (4.62)</td><td style="background-color: rgb(255, 233, 131); color: rgb(0, 0, 0);">59.80ms ±3.70 (2.05)</td><td style="background-color: rgb(254, 220, 129); color: rgb(0, 0, 0);">70.84ms ±7.20 (2.25)</td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);">262.46ms ±164.50 (4.61)</td><td style="background-color: rgb(251, 144, 115); color: rgb(0, 0, 0);">151.20ms ±9.40 (3.41)</td><td style="background-color: rgb(249, 112, 109); color: rgb(0, 0, 0);">192.72ms ±7.40 (3.89)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>clear rows</b>
+                <div>removing all nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(102, 192, 124); color: rgb(0, 0, 0);">12.50ms ±3.30 (1.02)</td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">11.88ms ±1.10 (1.00)</td><td style="background-color: rgb(170, 212, 128); color: rgb(0, 0, 0);">29.06ms ±21.70 (1.46)</td><td style="background-color: rgb(100, 191, 124); color: rgb(0, 0, 0);">12.14ms ±7.80 (1.01)</td><td style="background-color: rgb(119, 197, 125); color: rgb(0, 0, 0);">15.86ms ±1.00 (1.13)</td><td style="background-color: rgb(109, 194, 125); color: rgb(0, 0, 0);">13.84ms ±4.30 (1.07)</td><td style="background-color: rgb(210, 223, 130); color: rgb(0, 0, 0);">42.84ms ±10.10 (1.71)</td><td style="background-color: rgb(180, 214, 128); color: rgb(0, 0, 0);">32.00ms ±2.80 (1.52)</td><td style="background-color: rgb(178, 214, 128); color: rgb(0, 0, 0);">31.66ms ±2.40 (1.51)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>Overall</b>
+                <div>Average mean of all tests</div>
+            </th>
+            <td>1.00</td><td>1.23</td><td>1.62</td><td>1.86</td><td>2.26</td><td>2.29</td><td>2.29</td><td>3.00</td><td>3.05</td>
+        </tr>
+    </tbody>
+
+    <thead>
+        <tr>
+            <th>
+                <b>Name</b>
+                <br>
+                Memory for...
+            </th>
+            <th>ftl 0.17.0</th><th>ftl-webgl-bitmap 0.17.0</th><th>renderer 3.15.0</th><th>blits 2.18.0</th><th>ftl-canvas 0.17.0</th><th>ftl-canvas-bitmap 0.17.0</th><th>renderer-canvasfonts 3.15.0</th><th>lightning2 2.20.5</th><th>lightning2-core 2.20.5</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>
+                <b>create 20k nodes</b>
+                <div>creating 20k nodes.</div>
+            </th>
+            <td>71.56MB (created in 483.20ms)</td><td>71.47MB (created in 481.10ms)</td><td>28.58MB (created in 330.80ms)</td><td>39.68MB (created in 79.80ms)</td><td>71.19MB (created in 519.00ms)</td><td>71.08MB (created in 540.80ms)</td><td>29.81MB (created in 366.10ms)</td><td>Failed</td><td>Failed</td>
+        </tr>
+    </tbody>
+
+    <thead>
+        <tr>
+            <th>
+                <b>Name</b>
+                <br>
+                Startup for...
+            </th>
+            <th>ftl 0.17.0</th><th>ftl-webgl-bitmap 0.17.0</th><th>renderer 3.15.0</th><th>blits 2.18.0</th><th>ftl-canvas 0.17.0</th><th>ftl-canvas-bitmap 0.17.0</th><th>renderer-canvasfonts 3.15.0</th><th>lightning2 2.20.5</th><th>lightning2-core 2.20.5</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>
+                <b>cold startup</b>
+                <div>cold load to first frame of 1,000 nodes. Includes JS fetch/parse, font atlas and first idle. Fresh context per run.</div>
+            </th>
+            <td style="background-color: rgb(100, 191, 124); color: rgb(0, 0, 0);">298.50ms ±12.20 (1.01) (min 293.40ms, n=7)</td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">296.14ms ±19.30 (1.00) (min 287.30ms, n=7)</td><td style="background-color: rgb(159, 208, 127); color: rgb(0, 0, 0);">409.39ms ±43.80 (1.38) (min 390.70ms, n=7)</td><td style="background-color: rgb(175, 213, 128); color: rgb(0, 0, 0);">440.50ms ±32.10 (1.49) (min 428.20ms, n=7)</td><td style="background-color: rgb(251, 153, 117); color: rgb(0, 0, 0);">966.73ms ±148.50 (3.26) (min 894.60ms, n=7)</td><td style="background-color: rgb(187, 216, 128); color: rgb(0, 0, 0);">462.57ms ±29.30 (1.56) (min 443.10ms, n=7)</td><td style="background-color: rgb(226, 228, 131); color: rgb(0, 0, 0);">537.76ms ±40.20 (1.82) (min 513.70ms, n=7)</td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);">1733.56ms ±115.90 (5.85) (min 1673.80ms, n=7)</td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);">1717.27ms ±161.90 (5.80) (min 1624.70ms, n=7)</td>
+        </tr>
+    </tbody>
+
+    <thead>
+        <tr>
+            <th>
+                <b>Name</b>
+                <br>
+                File size for...
+            </th>
+            <th>ftl 0.17.0</th><th>ftl-webgl-bitmap 0.17.0</th><th>renderer 3.15.0</th><th>blits 2.18.0</th><th>ftl-canvas 0.17.0</th><th>ftl-canvas-bitmap 0.17.0</th><th>renderer-canvasfonts 3.15.0</th><th>lightning2 2.20.5</th><th>lightning2-core 2.20.5</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>
+                <b>bundle size</b>
+                <div>JavaScript size of the framework</div>
+            </th>
+            <td>99.75 KB</td><td>98.67 KB</td><td>216.15 KB</td><td>381.47 KB</td><td>66.80 KB</td><td>65.06 KB</td><td>165.66 KB</td><td>334.40 KB</td><td>334.41 KB</td>
+        </tr>
+    </tbody>
+<thead><tr><th>Rectangle rendering (FPS, higher is better)</th><th>ftl 0.17.0</th><th>ftl-webgl-bitmap 0.17.0</th><th>renderer 3.15.0</th><th>blits 2.18.0</th><th>ftl-canvas 0.17.0</th><th>ftl-canvas-bitmap 0.17.0</th><th>renderer-canvasfonts 3.15.0</th><th>lightning2 2.20.5</th><th>lightning2-core 2.20.5</th></tr></thead><tbody><tr><th>4,000 moving rectangles</th><td style="background-color: rgb(208, 223, 130); color: rgb(0, 0, 0);"><details><summary>70.57 FPS</summary><pre>{
+  &quot;fps&quot;: 70.57126070478687,
+  &quot;samples&quot;: [
+    66.25557596535008,
+    70.3851261620186,
+    75.07307998699191
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 66.25557596535008,
+      &quot;meterFps&quot;: 71.66811413330619,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 100,
+        &quot;medianMs&quot;: 15,
+        &quot;p95Ms&quot;: 19.100000023841858,
+        &quot;p99Ms&quot;: 19.399999976158142,
+        &quot;maxMs&quot;: 19.800000071525574,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 101,
+      &quot;elapsedMs&quot;: 1524.3999999761581
+    },
+    {
+      &quot;fps&quot;: 70.3851261620186,
+      &quot;meterFps&quot;: 73.08714913000057,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 105,
+        &quot;medianMs&quot;: 14,
+        &quot;p95Ms&quot;: 17.899999976158142,
+        &quot;p99Ms&quot;: 19.399999976158142,
+        &quot;maxMs&quot;: 19.90000009536743,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 106,
+      &quot;elapsedMs&quot;: 1506
+    },
+    {
+      &quot;fps&quot;: 75.07307998699191,
+      &quot;meterFps&quot;: 76.65742006813103,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 112,
+        &quot;medianMs&quot;: 13.299999952316284,
+        &quot;p95Ms&quot;: 16,
+        &quot;p99Ms&quot;: 16.300000071525574,
+        &quot;maxMs&quot;: 16.40000009536743,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 113,
+      &quot;elapsedMs&quot;: 1505.2000000476837
+    }
+  ],
+  &quot;meterFps&quot;: 76.65742006813103
+}</pre></details></td><td style="background-color: rgb(241, 232, 131); color: rgb(0, 0, 0);"><details><summary>62.78 FPS</summary><pre>{
+  &quot;fps&quot;: 62.78152850248973,
+  &quot;samples&quot;: [
+    60.20907767727636,
+    64.75243639318714,
+    63.3830714370057
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 60.20907767727636,
+      &quot;meterFps&quot;: 62.628954949066255,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 90,
+        &quot;medianMs&quot;: 16.600000023841858,
+        &quot;p95Ms&quot;: 19.399999976158142,
+        &quot;p99Ms&quot;: 21,
+        &quot;maxMs&quot;: 21,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 91,
+      &quot;elapsedMs&quot;: 1511.3999999761581
+    },
+    {
+      &quot;fps&quot;: 64.75243639318714,
+      &quot;meterFps&quot;: 64.70694254346094,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 98,
+        &quot;medianMs&quot;: 15.400000095367432,
+        &quot;p95Ms&quot;: 17.90000009536743,
+        &quot;p99Ms&quot;: 19.200000047683716,
+        &quot;maxMs&quot;: 19.200000047683716,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 99,
+      &quot;elapsedMs&quot;: 1528.8999999761581
+    },
+    {
+      &quot;fps&quot;: 63.3830714370057,
+      &quot;meterFps&quot;: 66.19378472011857,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 95,
+        &quot;medianMs&quot;: 15.600000023841858,
+        &quot;p95Ms&quot;: 18.899999976158142,
+        &quot;p99Ms&quot;: 20.5,
+        &quot;maxMs&quot;: 20.5,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 96,
+      &quot;elapsedMs&quot;: 1514.6000000238419
+    }
+  ],
+  &quot;meterFps&quot;: 66.19378472011857
+}</pre></details></td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>120.07 FPS</summary><pre>{
+  &quot;fps&quot;: 120.06993299810195,
+  &quot;samples&quot;: [
+    119.94402611733233,
+    120.2737723455828,
+    119.99200053139069
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 119.94402611733233,
+      &quot;meterFps&quot;: 117.97724109914901,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 179,
+        &quot;medianMs&quot;: 8.300000071525574,
+        &quot;p95Ms&quot;: 10.100000023841858,
+        &quot;p99Ms&quot;: 10.899999976158142,
+        &quot;maxMs&quot;: 11.600000023841858,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 180,
+      &quot;elapsedMs&quot;: 1500.7000000476837
+    },
+    {
+      &quot;fps&quot;: 120.2737723455828,
+      &quot;meterFps&quot;: 119.35006778763838,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 180,
+        &quot;medianMs&quot;: 8.300000071525574,
+        &quot;p95Ms&quot;: 10.299999952316284,
+        &quot;p99Ms&quot;: 11,
+        &quot;maxMs&quot;: 11,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 181,
+      &quot;elapsedMs&quot;: 1504.8999999761581
+    },
+    {
+      &quot;fps&quot;: 119.99200053139069,
+      &quot;meterFps&quot;: 119.58133749759399,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 179,
+        &quot;medianMs&quot;: 8.199999928474426,
+        &quot;p95Ms&quot;: 10.200000047683716,
+        &quot;p99Ms&quot;: 10.799999952316284,
+        &quot;maxMs&quot;: 10.799999952316284,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 180,
+      &quot;elapsedMs&quot;: 1500.1000000238419
+    }
+  ],
+  &quot;meterFps&quot;: 119.58133749759399
+}</pre></details></td><td style="background-color: rgb(253, 197, 125); color: rgb(0, 0, 0);"><details><summary>46.21 FPS</summary><pre>{
+  &quot;fps&quot;: 46.20949488760411,
+  &quot;samples&quot;: [
+    45.55215721860344,
+    47.094720087882266,
+    45.98160735632661
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 45.55215721860344,
+      &quot;meterFps&quot;: 46.16938316452391,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 69,
+        &quot;medianMs&quot;: 21.799999952316284,
+        &quot;p95Ms&quot;: 24.200000047683716,
+        &quot;p99Ms&quot;: 27.399999976158142,
+        &quot;maxMs&quot;: 27.399999976158142,
+        &quot;over25Ms&quot;: 2,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 70,
+      &quot;elapsedMs&quot;: 1536.7000000476837
+    },
+    {
+      &quot;fps&quot;: 47.094720087882266,
+      &quot;meterFps&quot;: 46.53879571125194,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 70,
+        &quot;medianMs&quot;: 21.199999928474426,
+        &quot;p95Ms&quot;: 23.5,
+        &quot;p99Ms&quot;: 27.90000009536743,
+        &quot;maxMs&quot;: 27.90000009536743,
+        &quot;over25Ms&quot;: 2,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 71,
+      &quot;elapsedMs&quot;: 1507.5999999046326
+    },
+    {
+      &quot;fps&quot;: 45.98160735632661,
+      &quot;meterFps&quot;: 44.44268045104276,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 68,
+        &quot;medianMs&quot;: 21.399999976158142,
+        &quot;p95Ms&quot;: 25.600000023841858,
+        &quot;p99Ms&quot;: 26.600000023841858,
+        &quot;maxMs&quot;: 26.600000023841858,
+        &quot;over25Ms&quot;: 6,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 69,
+      &quot;elapsedMs&quot;: 1500.6000000238419
+    }
+  ],
+  &quot;meterFps&quot;: 44.44268045104276,
+  &quot;sceneValidation&quot;: {
+    &quot;rectangles&quot;: 4000,
+    &quot;nodesBefore&quot;: 4006,
+    &quot;nodesAfter&quot;: 4006,
+    &quot;stable&quot;: true
+  }
+}</pre></details></td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);"><details><summary>19.69 FPS</summary><pre>{
+  &quot;fps&quot;: 19.694622176491208,
+  &quot;samples&quot;: [
+    19.86288203950334,
+    19.602883521226364,
+    19.618100968743917
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 19.86288203950334,
+      &quot;meterFps&quot;: 19.663946497583744,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 30,
+        &quot;medianMs&quot;: 50.5,
+        &quot;p95Ms&quot;: 53.699999928474426,
+        &quot;p99Ms&quot;: 54.700000047683716,
+        &quot;maxMs&quot;: 54.700000047683716,
+        &quot;over25Ms&quot;: 30,
+        &quot;over50Ms&quot;: 17
+      },
+      &quot;frames&quot;: 31,
+      &quot;elapsedMs&quot;: 1560.7000000476837
+    },
+    {
+      &quot;fps&quot;: 19.602883521226364,
+      &quot;meterFps&quot;: 19.52254514774793,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 30,
+        &quot;medianMs&quot;: 50.800000071525574,
+        &quot;p95Ms&quot;: 53.89999997615814,
+        &quot;p99Ms&quot;: 54.300000071525574,
+        &quot;maxMs&quot;: 54.300000071525574,
+        &quot;over25Ms&quot;: 30,
+        &quot;over50Ms&quot;: 25
+      },
+      &quot;frames&quot;: 31,
+      &quot;elapsedMs&quot;: 1581.3999999761581
+    },
+    {
+      &quot;fps&quot;: 19.618100968743917,
+      &quot;meterFps&quot;: 19.497898214666147,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 29,
+        &quot;medianMs&quot;: 51,
+        &quot;p95Ms&quot;: 52.799999952316284,
+        &quot;p99Ms&quot;: 53.700000047683716,
+        &quot;maxMs&quot;: 53.700000047683716,
+        &quot;over25Ms&quot;: 29,
+        &quot;over50Ms&quot;: 21
+      },
+      &quot;frames&quot;: 30,
+      &quot;elapsedMs&quot;: 1529.1999999284744
+    }
+  ],
+  &quot;meterFps&quot;: 19.497898214666147
+}</pre></details></td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);"><details><summary>19.00 FPS</summary><pre>{
+  &quot;fps&quot;: 18.99940394678384,
+  &quot;samples&quot;: [
+    19.489378287926986,
+    18.907165816696505,
+    18.601667735728032
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 19.489378287926986,
+      &quot;meterFps&quot;: 19.078385534791543,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 29,
+        &quot;medianMs&quot;: 51.09999990463257,
+        &quot;p95Ms&quot;: 54.09999990463257,
+        &quot;p99Ms&quot;: 54.60000002384186,
+        &quot;maxMs&quot;: 54.60000002384186,
+        &quot;over25Ms&quot;: 29,
+        &quot;over50Ms&quot;: 23
+      },
+      &quot;frames&quot;: 30,
+      &quot;elapsedMs&quot;: 1539.3000000715256
+    },
+    {
+      &quot;fps&quot;: 18.907165816696505,
+      &quot;meterFps&quot;: 18.93867891259274,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 29,
+        &quot;medianMs&quot;: 53,
+        &quot;p95Ms&quot;: 54.199999928474426,
+        &quot;p99Ms&quot;: 54.5,
+        &quot;maxMs&quot;: 54.5,
+        &quot;over25Ms&quot;: 29,
+        &quot;over50Ms&quot;: 29
+      },
+      &quot;frames&quot;: 30,
+      &quot;elapsedMs&quot;: 1586.6999999284744
+    },
+    {
+      &quot;fps&quot;: 18.601667735728032,
+      &quot;meterFps&quot;: 18.71561108447508,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 28,
+        &quot;medianMs&quot;: 53.200000047683716,
+        &quot;p95Ms&quot;: 58.299999952316284,
+        &quot;p99Ms&quot;: 58.5,
+        &quot;maxMs&quot;: 58.5,
+        &quot;over25Ms&quot;: 28,
+        &quot;over50Ms&quot;: 28
+      },
+      &quot;frames&quot;: 29,
+      &quot;elapsedMs&quot;: 1559
+    }
+  ],
+  &quot;meterFps&quot;: 18.71561108447508
+}</pre></details></td><td style="background-color: rgb(225, 227, 130); color: rgb(0, 0, 0);"><details><summary>66.51 FPS</summary><pre>{
+  &quot;fps&quot;: 66.50572153792756,
+  &quot;samples&quot;: [
+    66.427527568476,
+    66.01967386592862,
+    67.06996317937805
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 66.427527568476,
+      &quot;meterFps&quot;: 67.25382309759874,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 99,
+        &quot;medianMs&quot;: 15,
+        &quot;p95Ms&quot;: 16.600000023841858,
+        &quot;p99Ms&quot;: 17.299999952316284,
+        &quot;maxMs&quot;: 17.299999952316284,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 100,
+      &quot;elapsedMs&quot;: 1505.3999999761581
+    },
+    {
+      &quot;fps&quot;: 66.01967386592862,
+      &quot;meterFps&quot;: 66.17002678366211,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 99,
+        &quot;medianMs&quot;: 15.099999904632568,
+        &quot;p95Ms&quot;: 16.800000071525574,
+        &quot;p99Ms&quot;: 18.700000047683716,
+        &quot;maxMs&quot;: 18.700000047683716,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 100,
+      &quot;elapsedMs&quot;: 1514.6999999284744
+    },
+    {
+      &quot;fps&quot;: 67.06996317937805,
+      &quot;meterFps&quot;: 65.18684792254813,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 101,
+        &quot;medianMs&quot;: 14.899999976158142,
+        &quot;p95Ms&quot;: 16.100000023841858,
+        &quot;p99Ms&quot;: 16.699999928474426,
+        &quot;maxMs&quot;: 16.700000047683716,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 102,
+      &quot;elapsedMs&quot;: 1520.7999999523163
+    }
+  ],
+  &quot;meterFps&quot;: 65.18684792254813
+}</pre></details></td><td style="background-color: rgb(145, 204, 126); color: rgb(0, 0, 0);"><details><summary>92.51 FPS</summary><pre>{
+  &quot;fps&quot;: 92.51470409202808,
+  &quot;samples&quot;: [
+    90.45560359161955,
+    93.43949463416757,
+    93.64901405029713
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 90.45560359161955,
+      &quot;meterFps&quot;: 92.85633897032655,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 135,
+        &quot;medianMs&quot;: 11,
+        &quot;p95Ms&quot;: 12.600000023841858,
+        &quot;p99Ms&quot;: 13.5,
+        &quot;maxMs&quot;: 13.800000071525574,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 136,
+      &quot;elapsedMs&quot;: 1503.5,
+      &quot;rafFrames&quot;: 136,
+      &quot;rafFps&quot;: 90.45560359161955
+    },
+    {
+      &quot;fps&quot;: 93.43949463416757,
+      &quot;meterFps&quot;: 93.47184269079423,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 141,
+        &quot;medianMs&quot;: 10.600000023841858,
+        &quot;p95Ms&quot;: 12.299999952316284,
+        &quot;p99Ms&quot;: 12.899999976158142,
+        &quot;maxMs&quot;: 12.900000095367432,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 142,
+      &quot;elapsedMs&quot;: 1519.7000000476837,
+      &quot;rafFrames&quot;: 142,
+      &quot;rafFps&quot;: 93.43949463416757
+    },
+    {
+      &quot;fps&quot;: 93.64901405029713,
+      &quot;meterFps&quot;: 93.53794084885484,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 141,
+        &quot;medianMs&quot;: 10.599999904632568,
+        &quot;p95Ms&quot;: 12.299999952316284,
+        &quot;p99Ms&quot;: 12.899999976158142,
+        &quot;maxMs&quot;: 13.300000071525574,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 142,
+      &quot;elapsedMs&quot;: 1516.2999999523163,
+      &quot;rafFrames&quot;: 142,
+      &quot;rafFps&quot;: 93.64901405029713
+    }
+  ],
+  &quot;meterFps&quot;: 93.53794084885484,
+  &quot;rafFps&quot;: 92.51470409202808,
+  &quot;rafChecks&quot;: [
+    {
+      &quot;fps&quot;: 90.45560359161955,
+      &quot;meterFps&quot;: 92.85633897032655,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 135,
+        &quot;medianMs&quot;: 11,
+        &quot;p95Ms&quot;: 12.600000023841858,
+        &quot;p99Ms&quot;: 13.5,
+        &quot;maxMs&quot;: 13.800000071525574,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 136,
+      &quot;elapsedMs&quot;: 1503.5,
+      &quot;rafFrames&quot;: 136,
+      &quot;rafFps&quot;: 90.45560359161955
+    },
+    {
+      &quot;fps&quot;: 93.43949463416757,
+      &quot;meterFps&quot;: 93.47184269079423,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 141,
+        &quot;medianMs&quot;: 10.600000023841858,
+        &quot;p95Ms&quot;: 12.299999952316284,
+        &quot;p99Ms&quot;: 12.899999976158142,
+        &quot;maxMs&quot;: 12.900000095367432,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 142,
+      &quot;elapsedMs&quot;: 1519.7000000476837,
+      &quot;rafFrames&quot;: 142,
+      &quot;rafFps&quot;: 93.43949463416757
+    },
+    {
+      &quot;fps&quot;: 93.64901405029713,
+      &quot;meterFps&quot;: 93.53794084885484,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 141,
+        &quot;medianMs&quot;: 10.599999904632568,
+        &quot;p95Ms&quot;: 12.299999952316284,
+        &quot;p99Ms&quot;: 12.899999976158142,
+        &quot;maxMs&quot;: 13.300000071525574,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 142,
+      &quot;elapsedMs&quot;: 1516.2999999523163,
+      &quot;rafFrames&quot;: 142,
+      &quot;rafFps&quot;: 93.64901405029713
+    }
+  ]
+}</pre></details></td><td style="background-color: rgb(143, 204, 126); color: rgb(0, 0, 0);"><details><summary>93.52 FPS</summary><pre>{
+  &quot;fps&quot;: 93.52211337064382,
+  &quot;samples&quot;: [
+    90.34143748597342,
+    94.9868073878628,
+    95.23809523809524
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 90.34143748597342,
+      &quot;meterFps&quot;: 89.26185352646682,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 135,
+        &quot;medianMs&quot;: 11.100000023841858,
+        &quot;p95Ms&quot;: 12.700000047683716,
+        &quot;p99Ms&quot;: 13.399999976158142,
+        &quot;maxMs&quot;: 13.5,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 136,
+      &quot;elapsedMs&quot;: 1505.4000000953674,
+      &quot;rafFrames&quot;: 136,
+      &quot;rafFps&quot;: 90.34143748597342
+    },
+    {
+      &quot;fps&quot;: 94.9868073878628,
+      &quot;meterFps&quot;: 96.06689063160309,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 143,
+        &quot;medianMs&quot;: 10.5,
+        &quot;p95Ms&quot;: 11.700000047683716,
+        &quot;p99Ms&quot;: 12.700000047683716,
+        &quot;maxMs&quot;: 12.900000095367432,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 144,
+      &quot;elapsedMs&quot;: 1516,
+      &quot;rafFrames&quot;: 144,
+      &quot;rafFps&quot;: 94.9868073878628
+    },
+    {
+      &quot;fps&quot;: 95.23809523809524,
+      &quot;meterFps&quot;: 94.49234009593462,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 142,
+        &quot;medianMs&quot;: 10.400000095367432,
+        &quot;p95Ms&quot;: 11.799999952316284,
+        &quot;p99Ms&quot;: 12.600000023841858,
+        &quot;maxMs&quot;: 12.899999976158142,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 143,
+      &quot;elapsedMs&quot;: 1501.5,
+      &quot;rafFrames&quot;: 143,
+      &quot;rafFps&quot;: 95.23809523809524
+    }
+  ],
+  &quot;meterFps&quot;: 94.49234009593462,
+  &quot;rafFps&quot;: 93.52211337064382,
+  &quot;rafChecks&quot;: [
+    {
+      &quot;fps&quot;: 90.34143748597342,
+      &quot;meterFps&quot;: 89.26185352646682,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 135,
+        &quot;medianMs&quot;: 11.100000023841858,
+        &quot;p95Ms&quot;: 12.700000047683716,
+        &quot;p99Ms&quot;: 13.399999976158142,
+        &quot;maxMs&quot;: 13.5,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 136,
+      &quot;elapsedMs&quot;: 1505.4000000953674,
+      &quot;rafFrames&quot;: 136,
+      &quot;rafFps&quot;: 90.34143748597342
+    },
+    {
+      &quot;fps&quot;: 94.9868073878628,
+      &quot;meterFps&quot;: 96.06689063160309,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 143,
+        &quot;medianMs&quot;: 10.5,
+        &quot;p95Ms&quot;: 11.700000047683716,
+        &quot;p99Ms&quot;: 12.700000047683716,
+        &quot;maxMs&quot;: 12.900000095367432,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 144,
+      &quot;elapsedMs&quot;: 1516,
+      &quot;rafFrames&quot;: 144,
+      &quot;rafFps&quot;: 94.9868073878628
+    },
+    {
+      &quot;fps&quot;: 95.23809523809524,
+      &quot;meterFps&quot;: 94.49234009593462,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 142,
+        &quot;medianMs&quot;: 10.400000095367432,
+        &quot;p95Ms&quot;: 11.799999952316284,
+        &quot;p99Ms&quot;: 12.600000023841858,
+        &quot;maxMs&quot;: 12.899999976158142,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 143,
+      &quot;elapsedMs&quot;: 1501.5,
+      &quot;rafFrames&quot;: 143,
+      &quot;rafFps&quot;: 95.23809523809524
+    }
+  ]
+}</pre></details></td></tr>
+<tr><th>8,000 moving rectangles</th><td style="background-color: rgb(253, 188, 123); color: rgb(0, 0, 0);"><details><summary>26.10 FPS</summary><pre>{
+  &quot;fps&quot;: 26.10132176113807,
+  &quot;samples&quot;: [
+    25.20031015727525,
+    25.3460713581539,
+    27.757583767985068
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 25.20031015727525,
+      &quot;meterFps&quot;: 25.049252982732988,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 38,
+        &quot;medianMs&quot;: 39.700000047683716,
+        &quot;p95Ms&quot;: 43.799999952316284,
+        &quot;p99Ms&quot;: 47.10000002384186,
+        &quot;maxMs&quot;: 47.10000002384186,
+        &quot;over25Ms&quot;: 38,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 39,
+      &quot;elapsedMs&quot;: 1547.6000000238419
+    },
+    {
+      &quot;fps&quot;: 25.3460713581539,
+      &quot;meterFps&quot;: 25.532098975830042,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 38,
+        &quot;medianMs&quot;: 39.300000071525574,
+        &quot;p95Ms&quot;: 43.199999928474426,
+        &quot;p99Ms&quot;: 46,
+        &quot;maxMs&quot;: 46,
+        &quot;over25Ms&quot;: 38,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 39,
+      &quot;elapsedMs&quot;: 1538.7000000476837
+    },
+    {
+      &quot;fps&quot;: 27.757583767985068,
+      &quot;meterFps&quot;: 28.10280073666162,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 41,
+        &quot;medianMs&quot;: 35.89999997615814,
+        &quot;p95Ms&quot;: 38.700000047683716,
+        &quot;p99Ms&quot;: 41.39999997615814,
+        &quot;maxMs&quot;: 41.39999997615814,
+        &quot;over25Ms&quot;: 41,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 42,
+      &quot;elapsedMs&quot;: 1513.1000000238419
+    }
+  ],
+  &quot;meterFps&quot;: 28.10280073666162
+}</pre></details></td><td style="background-color: rgb(252, 174, 121); color: rgb(0, 0, 0);"><details><summary>24.30 FPS</summary><pre>{
+  &quot;fps&quot;: 24.295147267379637,
+  &quot;samples&quot;: [
+    23.657289002557544,
+    23.71794871794872,
+    25.510204081632654
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 23.657289002557544,
+      &quot;meterFps&quot;: 23.787604736570348,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 36,
+        &quot;medianMs&quot;: 41.800000071525574,
+        &quot;p95Ms&quot;: 45.89999997615814,
+        &quot;p99Ms&quot;: 51,
+        &quot;maxMs&quot;: 51,
+        &quot;over25Ms&quot;: 36,
+        &quot;over50Ms&quot;: 1
+      },
+      &quot;frames&quot;: 37,
+      &quot;elapsedMs&quot;: 1564
+    },
+    {
+      &quot;fps&quot;: 23.71794871794872,
+      &quot;meterFps&quot;: 23.892602279273003,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 36,
+        &quot;medianMs&quot;: 42.200000047683716,
+        &quot;p95Ms&quot;: 45.10000002384186,
+        &quot;p99Ms&quot;: 45.39999997615814,
+        &quot;maxMs&quot;: 45.39999997615814,
+        &quot;over25Ms&quot;: 36,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 37,
+      &quot;elapsedMs&quot;: 1560
+    },
+    {
+      &quot;fps&quot;: 25.510204081632654,
+      &quot;meterFps&quot;: 25.76026731816817,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 39,
+        &quot;medianMs&quot;: 39,
+        &quot;p95Ms&quot;: 42.5,
+        &quot;p99Ms&quot;: 43.5,
+        &quot;maxMs&quot;: 43.5,
+        &quot;over25Ms&quot;: 39,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 40,
+      &quot;elapsedMs&quot;: 1568
+    }
+  ],
+  &quot;meterFps&quot;: 25.76026731816817
+}</pre></details></td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>71.47 FPS</summary><pre>{
+  &quot;fps&quot;: 71.47088779259127,
+  &quot;samples&quot;: [
+    70.24684873729673,
+    71.4096799743387,
+    72.7561346661384
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 70.24684873729673,
+      &quot;meterFps&quot;: 70.71230111649331,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 106,
+        &quot;medianMs&quot;: 14.200000047683716,
+        &quot;p95Ms&quot;: 16,
+        &quot;p99Ms&quot;: 17.5,
+        &quot;maxMs&quot;: 18.100000023841858,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 107,
+      &quot;elapsedMs&quot;: 1523.2000000476837
+    },
+    {
+      &quot;fps&quot;: 71.4096799743387,
+      &quot;meterFps&quot;: 72.5645852719087,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 107,
+        &quot;medianMs&quot;: 13.899999976158142,
+        &quot;p95Ms&quot;: 15.899999976158142,
+        &quot;p99Ms&quot;: 17.299999952316284,
+        &quot;maxMs&quot;: 18.200000047683716,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 108,
+      &quot;elapsedMs&quot;: 1512.4000000953674
+    },
+    {
+      &quot;fps&quot;: 72.7561346661384,
+      &quot;meterFps&quot;: 75.05886090342538,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 109,
+        &quot;medianMs&quot;: 13.799999952316284,
+        &quot;p95Ms&quot;: 15.600000023841858,
+        &quot;p99Ms&quot;: 16.799999952316284,
+        &quot;maxMs&quot;: 17.299999952316284,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 110,
+      &quot;elapsedMs&quot;: 1511.8999999761581
+    }
+  ],
+  &quot;meterFps&quot;: 75.05886090342538
+}</pre></details></td><td style="background-color: rgb(250, 135, 114); color: rgb(0, 0, 0);"><details><summary>20.20 FPS</summary><pre>{
+  &quot;fps&quot;: 20.200193694039843,
+  &quot;samples&quot;: [
+    20.310554935823415,
+    20.401657634682817,
+    19.888368511613297
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 20.310554935823415,
+      &quot;meterFps&quot;: 20.267285160008775,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 30,
+        &quot;medianMs&quot;: 49.39999997615814,
+        &quot;p95Ms&quot;: 52,
+        &quot;p99Ms&quot;: 53,
+        &quot;maxMs&quot;: 53,
+        &quot;over25Ms&quot;: 30,
+        &quot;over50Ms&quot;: 10
+      },
+      &quot;frames&quot;: 31,
+      &quot;elapsedMs&quot;: 1526.3000000715256
+    },
+    {
+      &quot;fps&quot;: 20.401657634682817,
+      &quot;meterFps&quot;: 20.211607879959228,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 31,
+        &quot;medianMs&quot;: 48.799999952316284,
+        &quot;p95Ms&quot;: 52.700000047683716,
+        &quot;p99Ms&quot;: 53.699999928474426,
+        &quot;maxMs&quot;: 53.699999928474426,
+        &quot;over25Ms&quot;: 31,
+        &quot;over50Ms&quot;: 5
+      },
+      &quot;frames&quot;: 32,
+      &quot;elapsedMs&quot;: 1568.5
+    },
+    {
+      &quot;fps&quot;: 19.888368511613297,
+      &quot;meterFps&quot;: 19.410878392526147,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 30,
+        &quot;medianMs&quot;: 49.39999997615814,
+        &quot;p95Ms&quot;: 58.799999952316284,
+        &quot;p99Ms&quot;: 58.90000009536743,
+        &quot;maxMs&quot;: 58.90000009536743,
+        &quot;over25Ms&quot;: 30,
+        &quot;over50Ms&quot;: 12
+      },
+      &quot;frames&quot;: 31,
+      &quot;elapsedMs&quot;: 1558.7000000476837
+    }
+  ],
+  &quot;meterFps&quot;: 19.410878392526147,
+  &quot;sceneValidation&quot;: {
+    &quot;rectangles&quot;: 8000,
+    &quot;nodesBefore&quot;: 8006,
+    &quot;nodesAfter&quot;: 8006,
+    &quot;stable&quot;: true
+  }
+}</pre></details></td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);"><details><summary>10.38 FPS</summary><pre>{
+  &quot;fps&quot;: 10.383914035234927,
+  &quot;samples&quot;: [
+    10.319291004155659,
+    10.461538461538462,
+    10.370912640010662
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 10.319291004155659,
+      &quot;meterFps&quot;: 10.257960848168883,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 16,
+        &quot;medianMs&quot;: 96.69999992847443,
+        &quot;p95Ms&quot;: 99.89999997615814,
+        &quot;p99Ms&quot;: 99.89999997615814,
+        &quot;maxMs&quot;: 99.89999997615814,
+        &quot;over25Ms&quot;: 16,
+        &quot;over50Ms&quot;: 16
+      },
+      &quot;frames&quot;: 17,
+      &quot;elapsedMs&quot;: 1647.3999999761581
+    },
+    {
+      &quot;fps&quot;: 10.461538461538462,
+      &quot;meterFps&quot;: 10.416161991135052,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 16,
+        &quot;medianMs&quot;: 95.60000002384186,
+        &quot;p95Ms&quot;: 97.60000002384186,
+        &quot;p99Ms&quot;: 97.60000002384186,
+        &quot;maxMs&quot;: 97.60000002384186,
+        &quot;over25Ms&quot;: 16,
+        &quot;over50Ms&quot;: 16
+      },
+      &quot;frames&quot;: 17,
+      &quot;elapsedMs&quot;: 1625
+    },
+    {
+      &quot;fps&quot;: 10.370912640010662,
+      &quot;meterFps&quot;: 10.376441725107629,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 16,
+        &quot;medianMs&quot;: 95.89999997615814,
+        &quot;p95Ms&quot;: 99.39999997615814,
+        &quot;p99Ms&quot;: 99.39999997615814,
+        &quot;maxMs&quot;: 99.39999997615814,
+        &quot;over25Ms&quot;: 16,
+        &quot;over50Ms&quot;: 16
+      },
+      &quot;frames&quot;: 17,
+      &quot;elapsedMs&quot;: 1639.2000000476837
+    }
+  ],
+  &quot;meterFps&quot;: 10.376441725107629
+}</pre></details></td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);"><details><summary>10.30 FPS</summary><pre>{
+  &quot;fps&quot;: 10.297366962655376,
+  &quot;samples&quot;: [
+    10.363326018195002,
+    10.313656494868527,
+    10.215118374902598
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 10.363326018195002,
+      &quot;meterFps&quot;: 10.265575511634486,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 16,
+        &quot;medianMs&quot;: 95.80000007152557,
+        &quot;p95Ms&quot;: 103,
+        &quot;p99Ms&quot;: 103,
+        &quot;maxMs&quot;: 103,
+        &quot;over25Ms&quot;: 16,
+        &quot;over50Ms&quot;: 16
+      },
+      &quot;frames&quot;: 17,
+      &quot;elapsedMs&quot;: 1640.3999999761581
+    },
+    {
+      &quot;fps&quot;: 10.313656494868527,
+      &quot;meterFps&quot;: 10.31331201319931,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 16,
+        &quot;medianMs&quot;: 96.89999997615814,
+        &quot;p95Ms&quot;: 99.80000007152557,
+        &quot;p99Ms&quot;: 99.80000007152557,
+        &quot;maxMs&quot;: 99.80000007152557,
+        &quot;over25Ms&quot;: 16,
+        &quot;over50Ms&quot;: 16
+      },
+      &quot;frames&quot;: 17,
+      &quot;elapsedMs&quot;: 1648.2999999523163
+    },
+    {
+      &quot;fps&quot;: 10.215118374902598,
+      &quot;meterFps&quot;: 10.20138951798812,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 16,
+        &quot;medianMs&quot;: 97.20000004768372,
+        &quot;p95Ms&quot;: 103.20000004768372,
+        &quot;p99Ms&quot;: 103.20000004768372,
+        &quot;maxMs&quot;: 103.20000004768372,
+        &quot;over25Ms&quot;: 16,
+        &quot;over50Ms&quot;: 16
+      },
+      &quot;frames&quot;: 17,
+      &quot;elapsedMs&quot;: 1664.2000000476837
+    }
+  ],
+  &quot;meterFps&quot;: 10.20138951798812
+}</pre></details></td><td style="background-color: rgb(254, 219, 129); color: rgb(0, 0, 0);"><details><summary>31.62 FPS</summary><pre>{
+  &quot;fps&quot;: 31.61902312854767,
+  &quot;samples&quot;: [
+    31.28054740957967,
+    31.770732022127717,
+    31.805789953935633
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 31.28054740957967,
+      &quot;meterFps&quot;: 31.23172147913321,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 47,
+        &quot;medianMs&quot;: 31.899999976158142,
+        &quot;p95Ms&quot;: 33.800000071525574,
+        &quot;p99Ms&quot;: 34.300000071525574,
+        &quot;maxMs&quot;: 34.300000071525574,
+        &quot;over25Ms&quot;: 47,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 48,
+      &quot;elapsedMs&quot;: 1534.5
+    },
+    {
+      &quot;fps&quot;: 31.770732022127717,
+      &quot;meterFps&quot;: 31.74477587121242,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 48,
+        &quot;medianMs&quot;: 31.399999976158142,
+        &quot;p95Ms&quot;: 33.09999990463257,
+        &quot;p99Ms&quot;: 34.300000071525574,
+        &quot;maxMs&quot;: 34.300000071525574,
+        &quot;over25Ms&quot;: 48,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 49,
+      &quot;elapsedMs&quot;: 1542.3000000715256
+    },
+    {
+      &quot;fps&quot;: 31.805789953935633,
+      &quot;meterFps&quot;: 32.052305131065154,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 48,
+        &quot;medianMs&quot;: 31.5,
+        &quot;p95Ms&quot;: 32.90000009536743,
+        &quot;p99Ms&quot;: 33.59999990463257,
+        &quot;maxMs&quot;: 33.59999990463257,
+        &quot;over25Ms&quot;: 48,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 49,
+      &quot;elapsedMs&quot;: 1540.5999999046326
+    }
+  ],
+  &quot;meterFps&quot;: 32.052305131065154
+}</pre></details></td><td style="background-color: rgb(174, 213, 128); color: rgb(0, 0, 0);"><details><summary>48.25 FPS</summary><pre>{
+  &quot;fps&quot;: 48.253869091468204,
+  &quot;samples&quot;: [
+    48.019997367261034,
+    48.32179704544317,
+    48.419812861700414
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 48.019997367261034,
+      &quot;meterFps&quot;: 48.35765850756687,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 72,
+        &quot;medianMs&quot;: 20.799999952316284,
+        &quot;p95Ms&quot;: 22.699999928474426,
+        &quot;p99Ms&quot;: 23.59999990463257,
+        &quot;maxMs&quot;: 23.59999990463257,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 73,
+      &quot;elapsedMs&quot;: 1520.2000000476837,
+      &quot;rafFrames&quot;: 73,
+      &quot;rafFps&quot;: 48.019997367261034
+    },
+    {
+      &quot;fps&quot;: 48.32179704544317,
+      &quot;meterFps&quot;: 48.06946021478545,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 73,
+        &quot;medianMs&quot;: 20.600000023841858,
+        &quot;p95Ms&quot;: 22.700000047683716,
+        &quot;p99Ms&quot;: 23.299999952316284,
+        &quot;maxMs&quot;: 23.299999952316284,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 74,
+      &quot;elapsedMs&quot;: 1531.4000000953674,
+      &quot;rafFrames&quot;: 74,
+      &quot;rafFps&quot;: 48.32179704544317
+    },
+    {
+      &quot;fps&quot;: 48.419812861700414,
+      &quot;meterFps&quot;: 46.48282389770948,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 73,
+        &quot;medianMs&quot;: 20.399999976158142,
+        &quot;p95Ms&quot;: 23.200000047683716,
+        &quot;p99Ms&quot;: 23.5,
+        &quot;maxMs&quot;: 23.5,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 74,
+      &quot;elapsedMs&quot;: 1528.3000000715256,
+      &quot;rafFrames&quot;: 74,
+      &quot;rafFps&quot;: 48.419812861700414
+    }
+  ],
+  &quot;meterFps&quot;: 46.48282389770948,
+  &quot;rafFps&quot;: 48.253869091468204,
+  &quot;rafChecks&quot;: [
+    {
+      &quot;fps&quot;: 48.019997367261034,
+      &quot;meterFps&quot;: 48.35765850756687,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 72,
+        &quot;medianMs&quot;: 20.799999952316284,
+        &quot;p95Ms&quot;: 22.699999928474426,
+        &quot;p99Ms&quot;: 23.59999990463257,
+        &quot;maxMs&quot;: 23.59999990463257,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 73,
+      &quot;elapsedMs&quot;: 1520.2000000476837,
+      &quot;rafFrames&quot;: 73,
+      &quot;rafFps&quot;: 48.019997367261034
+    },
+    {
+      &quot;fps&quot;: 48.32179704544317,
+      &quot;meterFps&quot;: 48.06946021478545,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 73,
+        &quot;medianMs&quot;: 20.600000023841858,
+        &quot;p95Ms&quot;: 22.700000047683716,
+        &quot;p99Ms&quot;: 23.299999952316284,
+        &quot;maxMs&quot;: 23.299999952316284,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 74,
+      &quot;elapsedMs&quot;: 1531.4000000953674,
+      &quot;rafFrames&quot;: 74,
+      &quot;rafFps&quot;: 48.32179704544317
+    },
+    {
+      &quot;fps&quot;: 48.419812861700414,
+      &quot;meterFps&quot;: 46.48282389770948,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 73,
+        &quot;medianMs&quot;: 20.399999976158142,
+        &quot;p95Ms&quot;: 23.200000047683716,
+        &quot;p99Ms&quot;: 23.5,
+        &quot;maxMs&quot;: 23.5,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 74,
+      &quot;elapsedMs&quot;: 1528.3000000715256,
+      &quot;rafFrames&quot;: 74,
+      &quot;rafFps&quot;: 48.419812861700414
+    }
+  ]
+}</pre></details></td><td style="background-color: rgb(181, 215, 128); color: rgb(0, 0, 0);"><details><summary>46.82 FPS</summary><pre>{
+  &quot;fps&quot;: 46.81772060495248,
+  &quot;samples&quot;: [
+    46.333068574403846,
+    46.82013265486485,
+    47.29996058558873
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 46.333068574403846,
+      &quot;meterFps&quot;: 46.06809316254582,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 69,
+        &quot;medianMs&quot;: 21.5,
+        &quot;p95Ms&quot;: 22.800000071525574,
+        &quot;p99Ms&quot;: 24.200000047683716,
+        &quot;maxMs&quot;: 24.200000047683716,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 70,
+      &quot;elapsedMs&quot;: 1510.7999999523163,
+      &quot;rafFrames&quot;: 70,
+      &quot;rafFps&quot;: 46.333068574403846
+    },
+    {
+      &quot;fps&quot;: 46.82013265486485,
+      &quot;meterFps&quot;: 47.622642508905145,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 71,
+        &quot;medianMs&quot;: 21.100000023841858,
+        &quot;p95Ms&quot;: 23.5,
+        &quot;p99Ms&quot;: 24.09999990463257,
+        &quot;maxMs&quot;: 24.09999990463257,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 72,
+      &quot;elapsedMs&quot;: 1537.8000000715256,
+      &quot;rafFrames&quot;: 72,
+      &quot;rafFps&quot;: 46.82013265486485
+    },
+    {
+      &quot;fps&quot;: 47.29996058558873,
+      &quot;meterFps&quot;: 46.27945884074345,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 71,
+        &quot;medianMs&quot;: 20.899999976158142,
+        &quot;p95Ms&quot;: 22.800000071525574,
+        &quot;p99Ms&quot;: 23.199999928474426,
+        &quot;maxMs&quot;: 23.199999928474426,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 72,
+      &quot;elapsedMs&quot;: 1522.1999999284744,
+      &quot;rafFrames&quot;: 72,
+      &quot;rafFps&quot;: 47.29996058558873
+    }
+  ],
+  &quot;meterFps&quot;: 46.27945884074345,
+  &quot;rafFps&quot;: 46.81772060495248,
+  &quot;rafChecks&quot;: [
+    {
+      &quot;fps&quot;: 46.333068574403846,
+      &quot;meterFps&quot;: 46.06809316254582,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 69,
+        &quot;medianMs&quot;: 21.5,
+        &quot;p95Ms&quot;: 22.800000071525574,
+        &quot;p99Ms&quot;: 24.200000047683716,
+        &quot;maxMs&quot;: 24.200000047683716,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 70,
+      &quot;elapsedMs&quot;: 1510.7999999523163,
+      &quot;rafFrames&quot;: 70,
+      &quot;rafFps&quot;: 46.333068574403846
+    },
+    {
+      &quot;fps&quot;: 46.82013265486485,
+      &quot;meterFps&quot;: 47.622642508905145,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 71,
+        &quot;medianMs&quot;: 21.100000023841858,
+        &quot;p95Ms&quot;: 23.5,
+        &quot;p99Ms&quot;: 24.09999990463257,
+        &quot;maxMs&quot;: 24.09999990463257,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 72,
+      &quot;elapsedMs&quot;: 1537.8000000715256,
+      &quot;rafFrames&quot;: 72,
+      &quot;rafFps&quot;: 46.82013265486485
+    },
+    {
+      &quot;fps&quot;: 47.29996058558873,
+      &quot;meterFps&quot;: 46.27945884074345,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 71,
+        &quot;medianMs&quot;: 20.899999976158142,
+        &quot;p95Ms&quot;: 22.800000071525574,
+        &quot;p99Ms&quot;: 23.199999928474426,
+        &quot;maxMs&quot;: 23.199999928474426,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 72,
+      &quot;elapsedMs&quot;: 1522.1999999284744,
+      &quot;rafFrames&quot;: 72,
+      &quot;rafFps&quot;: 47.29996058558873
+    }
+  ]
+}</pre></details></td></tr>
+<tr><th>16,000 moving rectangles</th><td style="background-color: rgb(253, 184, 122); color: rgb(0, 0, 0);"><details><summary>12.24 FPS</summary><pre>{
+  &quot;fps&quot;: 12.235539642419445,
+  &quot;samples&quot;: [
+    11.990407673860911,
+    11.728395061728396,
+    12.98781619166903
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 11.990407673860911,
+      &quot;meterFps&quot;: 11.86684505068085,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 19,
+        &quot;medianMs&quot;: 83.80000007152557,
+        &quot;p95Ms&quot;: 92.79999995231628,
+        &quot;p99Ms&quot;: 92.79999995231628,
+        &quot;maxMs&quot;: 92.79999995231628,
+        &quot;over25Ms&quot;: 19,
+        &quot;over50Ms&quot;: 19
+      },
+      &quot;frames&quot;: 20,
+      &quot;elapsedMs&quot;: 1668
+    },
+    {
+      &quot;fps&quot;: 11.728395061728396,
+      &quot;meterFps&quot;: 11.7822632985129,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 18,
+        &quot;medianMs&quot;: 83.20000004768372,
+        &quot;p95Ms&quot;: 97.39999997615814,
+        &quot;p99Ms&quot;: 97.39999997615814,
+        &quot;maxMs&quot;: 97.39999997615814,
+        &quot;over25Ms&quot;: 18,
+        &quot;over50Ms&quot;: 18
+      },
+      &quot;frames&quot;: 19,
+      &quot;elapsedMs&quot;: 1620
+    },
+    {
+      &quot;fps&quot;: 12.98781619166903,
+      &quot;meterFps&quot;: 12.829842876423275,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 20,
+        &quot;medianMs&quot;: 76.5,
+        &quot;p95Ms&quot;: 79.10000002384186,
+        &quot;p99Ms&quot;: 81,
+        &quot;maxMs&quot;: 81,
+        &quot;over25Ms&quot;: 20,
+        &quot;over50Ms&quot;: 20
+      },
+      &quot;frames&quot;: 21,
+      &quot;elapsedMs&quot;: 1616.8999999761581
+    }
+  ],
+  &quot;meterFps&quot;: 12.829842876423275
+}</pre></details></td><td style="background-color: rgb(252, 172, 120); color: rgb(0, 0, 0);"><details><summary>11.49 FPS</summary><pre>{
+  &quot;fps&quot;: 11.493784373689278,
+  &quot;samples&quot;: [
+    11.411411411411411,
+    11.277488879816744,
+    11.79245282983968
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 11.411411411411411,
+      &quot;meterFps&quot;: 11.285236950589002,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 18,
+        &quot;medianMs&quot;: 88.30000007152557,
+        &quot;p95Ms&quot;: 93.89999997615814,
+        &quot;p99Ms&quot;: 93.89999997615814,
+        &quot;maxMs&quot;: 93.89999997615814,
+        &quot;over25Ms&quot;: 18,
+        &quot;over50Ms&quot;: 18
+      },
+      &quot;frames&quot;: 19,
+      &quot;elapsedMs&quot;: 1665
+    },
+    {
+      &quot;fps&quot;: 11.277488879816744,
+      &quot;meterFps&quot;: 11.298038195417995,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 17,
+        &quot;medianMs&quot;: 88.5,
+        &quot;p95Ms&quot;: 89.89999997615814,
+        &quot;p99Ms&quot;: 89.89999997615814,
+        &quot;maxMs&quot;: 89.89999997615814,
+        &quot;over25Ms&quot;: 17,
+        &quot;over50Ms&quot;: 17
+      },
+      &quot;frames&quot;: 18,
+      &quot;elapsedMs&quot;: 1596.0999999046326
+    },
+    {
+      &quot;fps&quot;: 11.79245282983968,
+      &quot;meterFps&quot;: 11.937530057463853,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 18,
+        &quot;medianMs&quot;: 82.59999990463257,
+        &quot;p95Ms&quot;: 106.69999992847443,
+        &quot;p99Ms&quot;: 106.69999992847443,
+        &quot;maxMs&quot;: 106.69999992847443,
+        &quot;over25Ms&quot;: 18,
+        &quot;over50Ms&quot;: 18
+      },
+      &quot;frames&quot;: 19,
+      &quot;elapsedMs&quot;: 1611.2000000476837
+    }
+  ],
+  &quot;meterFps&quot;: 11.937530057463853
+}</pre></details></td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>34.22 FPS</summary><pre>{
+  &quot;fps&quot;: 34.21978952798572,
+  &quot;samples&quot;: [
+    33.84656225219932,
+    34.50296204620623,
+    34.30984428555159
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 33.84656225219932,
+      &quot;meterFps&quot;: 33.88021739346804,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 50,
+        &quot;medianMs&quot;: 29.5,
+        &quot;p95Ms&quot;: 31.100000023841858,
+        &quot;p99Ms&quot;: 32.39999997615814,
+        &quot;maxMs&quot;: 32.39999997615814,
+        &quot;over25Ms&quot;: 50,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 51,
+      &quot;elapsedMs&quot;: 1506.7999999523163
+    },
+    {
+      &quot;fps&quot;: 34.50296204620623,
+      &quot;meterFps&quot;: 34.65532919828562,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 52,
+        &quot;medianMs&quot;: 28.800000071525574,
+        &quot;p95Ms&quot;: 31.200000047683716,
+        &quot;p99Ms&quot;: 31.699999928474426,
+        &quot;maxMs&quot;: 31.699999928474426,
+        &quot;over25Ms&quot;: 52,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 53,
+      &quot;elapsedMs&quot;: 1536.1000000238419
+    },
+    {
+      &quot;fps&quot;: 34.30984428555159,
+      &quot;meterFps&quot;: 34.67247630372142,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 51,
+        &quot;medianMs&quot;: 29,
+        &quot;p95Ms&quot;: 31.59999990463257,
+        &quot;p99Ms&quot;: 32.800000071525574,
+        &quot;maxMs&quot;: 32.800000071525574,
+        &quot;over25Ms&quot;: 51,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 52,
+      &quot;elapsedMs&quot;: 1515.6000000238419
+    }
+  ],
+  &quot;meterFps&quot;: 34.67247630372142
+}</pre></details></td><td style="background-color: rgb(249, 111, 109); color: rgb(0, 0, 0);"><details><summary>8.74 FPS</summary><pre>{
+  &quot;fps&quot;: 8.74247426388858,
+  &quot;samples&quot;: [
+    8.563214875652433,
+    8.836524300441827,
+    8.827683615571482
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 8.563214875652433,
+      &quot;meterFps&quot;: 8.791242983204013,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 13,
+        &quot;medianMs&quot;: 117.5,
+        &quot;p95Ms&quot;: 133.5,
+        &quot;p99Ms&quot;: 133.5,
+        &quot;maxMs&quot;: 133.5,
+        &quot;over25Ms&quot;: 13,
+        &quot;over50Ms&quot;: 13
+      },
+      &quot;frames&quot;: 14,
+      &quot;elapsedMs&quot;: 1634.8999999761581
+    },
+    {
+      &quot;fps&quot;: 8.836524300441827,
+      &quot;meterFps&quot;: 8.782850638058449,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 14,
+        &quot;medianMs&quot;: 112.20000004768372,
+        &quot;p95Ms&quot;: 121.29999995231628,
+        &quot;p99Ms&quot;: 121.29999995231628,
+        &quot;maxMs&quot;: 121.29999995231628,
+        &quot;over25Ms&quot;: 14,
+        &quot;over50Ms&quot;: 14
+      },
+      &quot;frames&quot;: 15,
+      &quot;elapsedMs&quot;: 1697.5
+    },
+    {
+      &quot;fps&quot;: 8.827683615571482,
+      &quot;meterFps&quot;: 8.838297649949466,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 14,
+        &quot;medianMs&quot;: 113,
+        &quot;p95Ms&quot;: 123.09999990463257,
+        &quot;p99Ms&quot;: 123.09999990463257,
+        &quot;maxMs&quot;: 123.09999990463257,
+        &quot;over25Ms&quot;: 14,
+        &quot;over50Ms&quot;: 14
+      },
+      &quot;frames&quot;: 15,
+      &quot;elapsedMs&quot;: 1699.2000000476837
+    }
+  ],
+  &quot;meterFps&quot;: 8.838297649949466,
+  &quot;sceneValidation&quot;: {
+    &quot;rectangles&quot;: 16000,
+    &quot;nodesBefore&quot;: 16006,
+    &quot;nodesAfter&quot;: 16006,
+    &quot;stable&quot;: true
+  }
+}</pre></details></td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);"><details><summary>5.05 FPS</summary><pre>{
+  &quot;fps&quot;: 5.050322727666823,
+  &quot;samples&quot;: [
+    5.0437121718891476,
+    5.080727108570133,
+    5.026528902541189
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 5.0437121718891476,
+      &quot;meterFps&quot;: 5.6270447064147495,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 8,
+        &quot;medianMs&quot;: 196.10000002384186,
+        &quot;p95Ms&quot;: 203.29999995231628,
+        &quot;p99Ms&quot;: 203.29999995231628,
+        &quot;maxMs&quot;: 203.29999995231628,
+        &quot;over25Ms&quot;: 8,
+        &quot;over50Ms&quot;: 8
+      },
+      &quot;frames&quot;: 9,
+      &quot;elapsedMs&quot;: 1784.4000000953674
+    },
+    {
+      &quot;fps&quot;: 5.080727108570133,
+      &quot;meterFps&quot;: 5.287663734552631,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 8,
+        &quot;medianMs&quot;: 195.90000009536743,
+        &quot;p95Ms&quot;: 199.30000007152557,
+        &quot;p99Ms&quot;: 199.30000007152557,
+        &quot;maxMs&quot;: 199.30000007152557,
+        &quot;over25Ms&quot;: 8,
+        &quot;over50Ms&quot;: 8
+      },
+      &quot;frames&quot;: 9,
+      &quot;elapsedMs&quot;: 1771.3999999761581
+    },
+    {
+      &quot;fps&quot;: 5.026528902541189,
+      &quot;meterFps&quot;: 5.130358823906018,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 8,
+        &quot;medianMs&quot;: 198.10000002384186,
+        &quot;p95Ms&quot;: 202.40000009536743,
+        &quot;p99Ms&quot;: 202.40000009536743,
+        &quot;maxMs&quot;: 202.40000009536743,
+        &quot;over25Ms&quot;: 8,
+        &quot;over50Ms&quot;: 8
+      },
+      &quot;frames&quot;: 9,
+      &quot;elapsedMs&quot;: 1790.5
+    }
+  ],
+  &quot;meterFps&quot;: 5.130358823906018
+}</pre></details></td><td style="background-color: rgb(249, 105, 108); color: rgb(0, 0, 0);"><details><summary>4.98 FPS</summary><pre>{
+  &quot;fps&quot;: 4.982522889946663,
+  &quot;samples&quot;: [
+    4.962779156327543,
+    5.031024652087846,
+    4.953764861424601
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 4.962779156327543,
+      &quot;meterFps&quot;: 5.57075900394454,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 8,
+        &quot;medianMs&quot;: 199.30000007152557,
+        &quot;p95Ms&quot;: 216.29999995231628,
+        &quot;p99Ms&quot;: 216.29999995231628,
+        &quot;maxMs&quot;: 216.29999995231628,
+        &quot;over25Ms&quot;: 8,
+        &quot;over50Ms&quot;: 8
+      },
+      &quot;frames&quot;: 9,
+      &quot;elapsedMs&quot;: 1813.5
+    },
+    {
+      &quot;fps&quot;: 5.031024652087846,
+      &quot;meterFps&quot;: 5.2247200999710826,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 8,
+        &quot;medianMs&quot;: 199.29999995231628,
+        &quot;p95Ms&quot;: 201.29999995231628,
+        &quot;p99Ms&quot;: 201.29999995231628,
+        &quot;maxMs&quot;: 201.29999995231628,
+        &quot;over25Ms&quot;: 8,
+        &quot;over50Ms&quot;: 8
+      },
+      &quot;frames&quot;: 9,
+      &quot;elapsedMs&quot;: 1788.8999999761581
+    },
+    {
+      &quot;fps&quot;: 4.953764861424601,
+      &quot;meterFps&quot;: 5.044829825491601,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 8,
+        &quot;medianMs&quot;: 200.39999997615814,
+        &quot;p95Ms&quot;: 213.60000002384186,
+        &quot;p99Ms&quot;: 213.60000002384186,
+        &quot;maxMs&quot;: 213.60000002384186,
+        &quot;over25Ms&quot;: 8,
+        &quot;over50Ms&quot;: 8
+      },
+      &quot;frames&quot;: 9,
+      &quot;elapsedMs&quot;: 1816.7999999523163
+    }
+  ],
+  &quot;meterFps&quot;: 5.044829825491601
+}</pre></details></td><td style="background-color: rgb(255, 227, 130); color: rgb(0, 0, 0);"><details><summary>15.95 FPS</summary><pre>{
+  &quot;fps&quot;: 15.95463067724288,
+  &quot;samples&quot;: [
+    15.752000503827386,
+    15.929654645329293,
+    16.18223688257196
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 15.752000503827386,
+      &quot;meterFps&quot;: 15.595489217871348,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 24,
+        &quot;medianMs&quot;: 63.199999928474426,
+        &quot;p95Ms&quot;: 65.10000002384186,
+        &quot;p99Ms&quot;: 66.89999997615814,
+        &quot;maxMs&quot;: 66.89999997615814,
+        &quot;over25Ms&quot;: 24,
+        &quot;over50Ms&quot;: 24
+      },
+      &quot;frames&quot;: 25,
+      &quot;elapsedMs&quot;: 1587.1000000238419
+    },
+    {
+      &quot;fps&quot;: 15.929654645329293,
+      &quot;meterFps&quot;: 15.916257326024192,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 24,
+        &quot;medianMs&quot;: 62.200000047683716,
+        &quot;p95Ms&quot;: 65,
+        &quot;p99Ms&quot;: 65.10000002384186,
+        &quot;maxMs&quot;: 65.10000002384186,
+        &quot;over25Ms&quot;: 24,
+        &quot;over50Ms&quot;: 24
+      },
+      &quot;frames&quot;: 25,
+      &quot;elapsedMs&quot;: 1569.3999999761581
+    },
+    {
+      &quot;fps&quot;: 16.18223688257196,
+      &quot;meterFps&quot;: 16.131151956745075,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 25,
+        &quot;medianMs&quot;: 61.89999997615814,
+        &quot;p95Ms&quot;: 63.60000002384186,
+        &quot;p99Ms&quot;: 63.89999997615814,
+        &quot;maxMs&quot;: 63.89999997615814,
+        &quot;over25Ms&quot;: 25,
+        &quot;over50Ms&quot;: 25
+      },
+      &quot;frames&quot;: 26,
+      &quot;elapsedMs&quot;: 1606.7000000476837
+    }
+  ],
+  &quot;meterFps&quot;: 16.131151956745075
+}</pre></details></td><td style="background-color: rgb(171, 212, 128); color: rgb(0, 0, 0);"><details><summary>23.41 FPS</summary><pre>{
+  &quot;fps&quot;: 23.40766712589132,
+  &quot;samples&quot;: [
+    23.37481837169581,
+    23.449713391663515,
+    23.39846961431463
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 23.37481837169581,
+      &quot;meterFps&quot;: 23.41071638159109,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 36,
+        &quot;medianMs&quot;: 42.39999997615814,
+        &quot;p95Ms&quot;: 45.5,
+        &quot;p99Ms&quot;: 47.699999928474426,
+        &quot;maxMs&quot;: 47.699999928474426,
+        &quot;over25Ms&quot;: 36,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 37,
+      &quot;elapsedMs&quot;: 1582.8999999761581,
+      &quot;rafFrames&quot;: 37,
+      &quot;rafFps&quot;: 23.37481837169581
+    },
+    {
+      &quot;fps&quot;: 23.449713391663515,
+      &quot;meterFps&quot;: 22.97566579784972,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 35,
+        &quot;medianMs&quot;: 42.299999952316284,
+        &quot;p95Ms&quot;: 46.200000047683716,
+        &quot;p99Ms&quot;: 49.39999997615814,
+        &quot;maxMs&quot;: 49.39999997615814,
+        &quot;over25Ms&quot;: 35,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 36,
+      &quot;elapsedMs&quot;: 1535.2000000476837,
+      &quot;rafFrames&quot;: 36,
+      &quot;rafFps&quot;: 23.449713391663515
+    },
+    {
+      &quot;fps&quot;: 23.39846961431463,
+      &quot;meterFps&quot;: 23.599447843314795,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 36,
+        &quot;medianMs&quot;: 42.39999997615814,
+        &quot;p95Ms&quot;: 46.39999997615814,
+        &quot;p99Ms&quot;: 47,
+        &quot;maxMs&quot;: 47,
+        &quot;over25Ms&quot;: 36,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 37,
+      &quot;elapsedMs&quot;: 1581.2999999523163,
+      &quot;rafFrames&quot;: 37,
+      &quot;rafFps&quot;: 23.39846961431463
+    }
+  ],
+  &quot;meterFps&quot;: 23.599447843314795,
+  &quot;rafFps&quot;: 23.40766712589132,
+  &quot;rafChecks&quot;: [
+    {
+      &quot;fps&quot;: 23.37481837169581,
+      &quot;meterFps&quot;: 23.41071638159109,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 36,
+        &quot;medianMs&quot;: 42.39999997615814,
+        &quot;p95Ms&quot;: 45.5,
+        &quot;p99Ms&quot;: 47.699999928474426,
+        &quot;maxMs&quot;: 47.699999928474426,
+        &quot;over25Ms&quot;: 36,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 37,
+      &quot;elapsedMs&quot;: 1582.8999999761581,
+      &quot;rafFrames&quot;: 37,
+      &quot;rafFps&quot;: 23.37481837169581
+    },
+    {
+      &quot;fps&quot;: 23.449713391663515,
+      &quot;meterFps&quot;: 22.97566579784972,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 35,
+        &quot;medianMs&quot;: 42.299999952316284,
+        &quot;p95Ms&quot;: 46.200000047683716,
+        &quot;p99Ms&quot;: 49.39999997615814,
+        &quot;maxMs&quot;: 49.39999997615814,
+        &quot;over25Ms&quot;: 35,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 36,
+      &quot;elapsedMs&quot;: 1535.2000000476837,
+      &quot;rafFrames&quot;: 36,
+      &quot;rafFps&quot;: 23.449713391663515
+    },
+    {
+      &quot;fps&quot;: 23.39846961431463,
+      &quot;meterFps&quot;: 23.599447843314795,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 36,
+        &quot;medianMs&quot;: 42.39999997615814,
+        &quot;p95Ms&quot;: 46.39999997615814,
+        &quot;p99Ms&quot;: 47,
+        &quot;maxMs&quot;: 47,
+        &quot;over25Ms&quot;: 36,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 37,
+      &quot;elapsedMs&quot;: 1581.2999999523163,
+      &quot;rafFrames&quot;: 37,
+      &quot;rafFps&quot;: 23.39846961431463
+    }
+  ]
+}</pre></details></td><td style="background-color: rgb(169, 211, 128); color: rgb(0, 0, 0);"><details><summary>23.67 FPS</summary><pre>{
+  &quot;fps&quot;: 23.67305018663492,
+  &quot;samples&quot;: [
+    23.63009324379025,
+    23.748395378690628,
+    23.640661937423882
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 23.63009324379025,
+      &quot;meterFps&quot;: 23.815969617476185,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 36,
+        &quot;medianMs&quot;: 42,
+        &quot;p95Ms&quot;: 46.5,
+        &quot;p99Ms&quot;: 47.799999952316284,
+        &quot;maxMs&quot;: 47.799999952316284,
+        &quot;over25Ms&quot;: 36,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 37,
+      &quot;elapsedMs&quot;: 1565.7999999523163,
+      &quot;rafFrames&quot;: 37,
+      &quot;rafFps&quot;: 23.63009324379025
+    },
+    {
+      &quot;fps&quot;: 23.748395378690628,
+      &quot;meterFps&quot;: 23.729913557316834,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 36,
+        &quot;medianMs&quot;: 41.89999997615814,
+        &quot;p95Ms&quot;: 44.199999928474426,
+        &quot;p99Ms&quot;: 44.60000002384186,
+        &quot;maxMs&quot;: 44.60000002384186,
+        &quot;over25Ms&quot;: 36,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 37,
+      &quot;elapsedMs&quot;: 1558,
+      &quot;rafFrames&quot;: 37,
+      &quot;rafFps&quot;: 23.748395378690628
+    },
+    {
+      &quot;fps&quot;: 23.640661937423882,
+      &quot;meterFps&quot;: 23.721902343511214,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 35,
+        &quot;medianMs&quot;: 42.199999928474426,
+        &quot;p95Ms&quot;: 44.300000071525574,
+        &quot;p99Ms&quot;: 44.60000002384186,
+        &quot;maxMs&quot;: 44.60000002384186,
+        &quot;over25Ms&quot;: 35,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 36,
+      &quot;elapsedMs&quot;: 1522.8000000715256,
+      &quot;rafFrames&quot;: 36,
+      &quot;rafFps&quot;: 23.640661937423882
+    }
+  ],
+  &quot;meterFps&quot;: 23.721902343511214,
+  &quot;rafFps&quot;: 23.67305018663492,
+  &quot;rafChecks&quot;: [
+    {
+      &quot;fps&quot;: 23.63009324379025,
+      &quot;meterFps&quot;: 23.815969617476185,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 36,
+        &quot;medianMs&quot;: 42,
+        &quot;p95Ms&quot;: 46.5,
+        &quot;p99Ms&quot;: 47.799999952316284,
+        &quot;maxMs&quot;: 47.799999952316284,
+        &quot;over25Ms&quot;: 36,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 37,
+      &quot;elapsedMs&quot;: 1565.7999999523163,
+      &quot;rafFrames&quot;: 37,
+      &quot;rafFps&quot;: 23.63009324379025
+    },
+    {
+      &quot;fps&quot;: 23.748395378690628,
+      &quot;meterFps&quot;: 23.729913557316834,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 36,
+        &quot;medianMs&quot;: 41.89999997615814,
+        &quot;p95Ms&quot;: 44.199999928474426,
+        &quot;p99Ms&quot;: 44.60000002384186,
+        &quot;maxMs&quot;: 44.60000002384186,
+        &quot;over25Ms&quot;: 36,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 37,
+      &quot;elapsedMs&quot;: 1558,
+      &quot;rafFrames&quot;: 37,
+      &quot;rafFps&quot;: 23.748395378690628
+    },
+    {
+      &quot;fps&quot;: 23.640661937423882,
+      &quot;meterFps&quot;: 23.721902343511214,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 35,
+        &quot;medianMs&quot;: 42.199999928474426,
+        &quot;p95Ms&quot;: 44.300000071525574,
+        &quot;p99Ms&quot;: 44.60000002384186,
+        &quot;maxMs&quot;: 44.60000002384186,
+        &quot;over25Ms&quot;: 35,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 36,
+      &quot;elapsedMs&quot;: 1522.8000000715256,
+      &quot;rafFrames&quot;: 36,
+      &quot;rafFps&quot;: 23.640661937423882
+    }
+  ]
+}</pre></details></td></tr></tbody>
+<thead><tr><th>Image loading (ms, lower is better)</th><th>ftl 0.17.0</th><th>ftl-webgl-bitmap 0.17.0</th><th>renderer 3.15.0</th><th>blits 2.18.0</th><th>ftl-canvas 0.17.0</th><th>ftl-canvas-bitmap 0.17.0</th><th>renderer-canvasfonts 3.15.0</th><th>lightning2 2.20.5</th><th>lightning2-core 2.20.5</th></tr></thead><tbody><tr><th>1 image</th><td style="background-color: rgb(149, 205, 127); color: rgb(0, 0, 0);"><details><summary>19.50ms (min 4.50ms)</summary><pre>{
+  &quot;count&quot;: 1,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    16,
+    15.2,
+    39.8,
+    22,
+    4.5
+  ],
+  &quot;averageMs&quot;: 19.5,
+  &quot;minMs&quot;: 4.5,
+  &quot;spreadMs&quot;: 35.3,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(184, 216, 128); color: rgb(0, 0, 0);"><details><summary>22.88ms (min 7.00ms)</summary><pre>{
+  &quot;count&quot;: 1,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    7,
+    17.3,
+    52.5,
+    30.3,
+    7.3
+  ],
+  &quot;averageMs&quot;: 22.88,
+  &quot;minMs&quot;: 7,
+  &quot;spreadMs&quot;: 45.5,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(165, 210, 127); color: rgb(0, 0, 0);"><details><summary>21.02ms (min 8.30ms)</summary><pre>{
+  &quot;count&quot;: 1,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    8.3,
+    13.9,
+    42.6,
+    26.8,
+    13.5
+  ],
+  &quot;averageMs&quot;: 21.02,
+  &quot;minMs&quot;: 8.3,
+  &quot;spreadMs&quot;: 34.3,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(254, 222, 129); color: rgb(0, 0, 0);"><details><summary>32.78ms (min 10.30ms)</summary><pre>{
+  &quot;count&quot;: 1,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    15.3,
+    25.7,
+    69.1,
+    43.5,
+    10.3
+  ],
+  &quot;averageMs&quot;: 32.78,
+  &quot;minMs&quot;: 10.3,
+  &quot;spreadMs&quot;: 58.8,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(100, 191, 124); color: rgb(0, 0, 0);"><details><summary>14.88ms (min 4.90ms)</summary><pre>{
+  &quot;count&quot;: 1,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    9.2,
+    16.1,
+    29.5,
+    14.7,
+    4.9
+  ],
+  &quot;averageMs&quot;: 14.88,
+  &quot;minMs&quot;: 4.9,
+  &quot;spreadMs&quot;: 24.6,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>14.78ms (min 5.10ms)</summary><pre>{
+  &quot;count&quot;: 1,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    8.6,
+    7.4,
+    32.7,
+    20.1,
+    5.1
+  ],
+  &quot;averageMs&quot;: 14.78,
+  &quot;minMs&quot;: 5.1,
+  &quot;spreadMs&quot;: 27.6,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(149, 205, 127); color: rgb(0, 0, 0);"><details><summary>19.50ms (min 14.80ms)</summary><pre>{
+  &quot;count&quot;: 1,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    24.7,
+    16.5,
+    24.6,
+    14.8,
+    16.9
+  ],
+  &quot;averageMs&quot;: 19.5,
+  &quot;minMs&quot;: 14.8,
+  &quot;spreadMs&quot;: 9.9,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(221, 226, 130); color: rgb(0, 0, 0);"><details><summary>26.38ms (min 15.50ms)</summary><pre>{
+  &quot;count&quot;: 1,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    17.2,
+    15.5,
+    49.6,
+    33.6,
+    16
+  ],
+  &quot;averageMs&quot;: 26.38,
+  &quot;minMs&quot;: 15.5,
+  &quot;spreadMs&quot;: 34.1,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(186, 216, 128); color: rgb(0, 0, 0);"><details><summary>23.06ms (min 8.20ms)</summary><pre>{
+  &quot;count&quot;: 1,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    8.2,
+    17,
+    41.9,
+    36.2,
+    12
+  ],
+  &quot;averageMs&quot;: 23.06,
+  &quot;minMs&quot;: 8.2,
+  &quot;spreadMs&quot;: 33.7,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td></tr>
+<tr><th>5 images</th><td style="background-color: rgb(158, 208, 127); color: rgb(0, 0, 0);"><details><summary>44.94ms (min 33.70ms)</summary><pre>{
+  &quot;count&quot;: 5,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    44.3,
+    63.7,
+    33.7,
+    47.1,
+    35.9
+  ],
+  &quot;averageMs&quot;: 44.94,
+  &quot;minMs&quot;: 33.7,
+  &quot;spreadMs&quot;: 30,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(178, 214, 128); color: rgb(0, 0, 0);"><details><summary>49.04ms (min 41.70ms)</summary><pre>{
+  &quot;count&quot;: 5,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    51,
+    50,
+    45.9,
+    56.6,
+    41.7
+  ],
+  &quot;averageMs&quot;: 49.04,
+  &quot;minMs&quot;: 41.7,
+  &quot;spreadMs&quot;: 14.9,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(139, 203, 126); color: rgb(0, 0, 0);"><details><summary>41.04ms (min 35.20ms)</summary><pre>{
+  &quot;count&quot;: 5,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    38.5,
+    44.1,
+    35.2,
+    42.9,
+    44.5
+  ],
+  &quot;averageMs&quot;: 41.04,
+  &quot;minMs&quot;: 35.2,
+  &quot;spreadMs&quot;: 9.3,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(224, 227, 130); color: rgb(0, 0, 0);"><details><summary>58.76ms (min 38.40ms)</summary><pre>{
+  &quot;count&quot;: 5,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    76.7,
+    62.9,
+    38.4,
+    67,
+    48.8
+  ],
+  &quot;averageMs&quot;: 58.76,
+  &quot;minMs&quot;: 38.4,
+  &quot;spreadMs&quot;: 38.3,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>32.60ms (min 31.20ms)</summary><pre>{
+  &quot;count&quot;: 5,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    32.2,
+    35,
+    31.2,
+    32.2,
+    32.4
+  ],
+  &quot;averageMs&quot;: 32.6,
+  &quot;minMs&quot;: 31.2,
+  &quot;spreadMs&quot;: 3.8,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(115, 196, 125); color: rgb(0, 0, 0);"><details><summary>35.92ms (min 27.80ms)</summary><pre>{
+  &quot;count&quot;: 5,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    54.4,
+    34.5,
+    29.3,
+    27.8,
+    33.6
+  ],
+  &quot;averageMs&quot;: 35.92,
+  &quot;minMs&quot;: 27.8,
+  &quot;spreadMs&quot;: 26.6,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(127, 199, 125); color: rgb(0, 0, 0);"><details><summary>38.42ms (min 24.40ms)</summary><pre>{
+  &quot;count&quot;: 5,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    37.6,
+    44.7,
+    24.4,
+    42.9,
+    42.5
+  ],
+  &quot;averageMs&quot;: 38.42,
+  &quot;minMs&quot;: 24.4,
+  &quot;spreadMs&quot;: 20.3,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(135, 201, 126); color: rgb(0, 0, 0);"><details><summary>40.06ms (min 34.70ms)</summary><pre>{
+  &quot;count&quot;: 5,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    41.5,
+    46.9,
+    38.3,
+    38.9,
+    34.7
+  ],
+  &quot;averageMs&quot;: 40.06,
+  &quot;minMs&quot;: 34.7,
+  &quot;spreadMs&quot;: 12.2,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(158, 208, 127); color: rgb(0, 0, 0);"><details><summary>44.96ms (min 31.10ms)</summary><pre>{
+  &quot;count&quot;: 5,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    46.2,
+    59.3,
+    37.7,
+    50.5,
+    31.1
+  ],
+  &quot;averageMs&quot;: 44.96,
+  &quot;minMs&quot;: 31.1,
+  &quot;spreadMs&quot;: 28.2,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td></tr>
+<tr><th>25 images</th><td style="background-color: rgb(253, 184, 122); color: rgb(0, 0, 0);"><details><summary>154.52ms (min 106.90ms)</summary><pre>{
+  &quot;count&quot;: 25,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    145.1,
+    166.3,
+    106.9,
+    150.9,
+    203.4
+  ],
+  &quot;averageMs&quot;: 154.52,
+  &quot;minMs&quot;: 106.9,
+  &quot;spreadMs&quot;: 96.5,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(253, 189, 123); color: rgb(0, 0, 0);"><details><summary>149.68ms (min 125.10ms)</summary><pre>{
+  &quot;count&quot;: 25,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    151.1,
+    135.8,
+    125.1,
+    162.3,
+    174.1
+  ],
+  &quot;averageMs&quot;: 149.68,
+  &quot;minMs&quot;: 125.1,
+  &quot;spreadMs&quot;: 49,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(254, 216, 128); color: rgb(0, 0, 0);"><details><summary>127.54ms (min 113.30ms)</summary><pre>{
+  &quot;count&quot;: 25,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    113.3,
+    157.7,
+    115.4,
+    117.8,
+    133.5
+  ],
+  &quot;averageMs&quot;: 127.54,
+  &quot;minMs&quot;: 113.3,
+  &quot;spreadMs&quot;: 44.4,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(251, 157, 118); color: rgb(0, 0, 0);"><details><summary>176.94ms (min 162.50ms)</summary><pre>{
+  &quot;count&quot;: 25,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    162.5,
+    186.9,
+    175,
+    163.7,
+    196.6
+  ],
+  &quot;averageMs&quot;: 176.94,
+  &quot;minMs&quot;: 162.5,
+  &quot;spreadMs&quot;: 34.1,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(176, 213, 128); color: rgb(0, 0, 0);"><details><summary>82.62ms (min 73.80ms)</summary><pre>{
+  &quot;count&quot;: 25,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    75.2,
+    73.8,
+    76.6,
+    96.8,
+    90.7
+  ],
+  &quot;averageMs&quot;: 82.62,
+  &quot;minMs&quot;: 73.8,
+  &quot;spreadMs&quot;: 23,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(209, 223, 130); color: rgb(0, 0, 0);"><details><summary>94.24ms (min 70.80ms)</summary><pre>{
+  &quot;count&quot;: 25,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    107.7,
+    70.8,
+    80.6,
+    77.7,
+    134.4
+  ],
+  &quot;averageMs&quot;: 94.24,
+  &quot;minMs&quot;: 70.8,
+  &quot;spreadMs&quot;: 63.6,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>55.22ms (min 46.90ms)</summary><pre>{
+  &quot;count&quot;: 25,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    46.9,
+    67.7,
+    48.6,
+    64,
+    48.9
+  ],
+  &quot;averageMs&quot;: 55.22,
+  &quot;minMs&quot;: 46.9,
+  &quot;spreadMs&quot;: 20.8,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(253, 195, 125); color: rgb(0, 0, 0);"><details><summary>144.94ms (min 133.80ms)</summary><pre>{
+  &quot;count&quot;: 25,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    160.8,
+    135.2,
+    133.8,
+    157,
+    137.9
+  ],
+  &quot;averageMs&quot;: 144.94,
+  &quot;minMs&quot;: 133.8,
+  &quot;spreadMs&quot;: 27,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(254, 208, 127); color: rgb(0, 0, 0);"><details><summary>134.18ms (min 119.90ms)</summary><pre>{
+  &quot;count&quot;: 25,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    146.5,
+    135.6,
+    130.9,
+    119.9,
+    138
+  ],
+  &quot;averageMs&quot;: 134.18,
+  &quot;minMs&quot;: 119.9,
+  &quot;spreadMs&quot;: 26.6,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td></tr>
+<tr><th>100 images</th><td style="background-color: rgb(205, 222, 129); color: rgb(0, 0, 0);"><details><summary>629.36ms (min 616.60ms)</summary><pre>{
+  &quot;count&quot;: 100,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    617,
+    632.5,
+    616.6,
+    658.1,
+    622.6
+  ],
+  &quot;averageMs&quot;: 629.36,
+  &quot;minMs&quot;: 616.6,
+  &quot;spreadMs&quot;: 41.5,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(239, 231, 131); color: rgb(0, 0, 0);"><details><summary>709.84ms (min 686.90ms)</summary><pre>{
+  &quot;count&quot;: 100,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    686.9,
+    722.4,
+    724.1,
+    703.6,
+    712.2
+  ],
+  &quot;averageMs&quot;: 709.84,
+  &quot;minMs&quot;: 686.9,
+  &quot;spreadMs&quot;: 37.2,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(141, 203, 126); color: rgb(0, 0, 0);"><details><summary>473.84ms (min 456.90ms)</summary><pre>{
+  &quot;count&quot;: 100,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    467.5,
+    493,
+    477.6,
+    474.2,
+    456.9
+  ],
+  &quot;averageMs&quot;: 473.84,
+  &quot;minMs&quot;: 456.9,
+  &quot;spreadMs&quot;: 36.1,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(175, 213, 128); color: rgb(0, 0, 0);"><details><summary>555.20ms (min 479.00ms)</summary><pre>{
+  &quot;count&quot;: 100,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    552.5,
+    479,
+    617.8,
+    515.7,
+    611
+  ],
+  &quot;averageMs&quot;: 555.2,
+  &quot;minMs&quot;: 479,
+  &quot;spreadMs&quot;: 138.8,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(148, 205, 127); color: rgb(0, 0, 0);"><details><summary>491.98ms (min 423.90ms)</summary><pre>{
+  &quot;count&quot;: 100,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    557.4,
+    440.4,
+    423.9,
+    600.4,
+    437.8
+  ],
+  &quot;averageMs&quot;: 491.98,
+  &quot;minMs&quot;: 423.9,
+  &quot;spreadMs&quot;: 176.5,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(232, 229, 131); color: rgb(0, 0, 0);"><details><summary>694.14ms (min 567.50ms)</summary><pre>{
+  &quot;count&quot;: 100,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    719.8,
+    567.5,
+    718.5,
+    733.5,
+    731.4
+  ],
+  &quot;averageMs&quot;: 694.14,
+  &quot;minMs&quot;: 567.5,
+  &quot;spreadMs&quot;: 166,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>374.10ms (min 203.30ms)</summary><pre>{
+  &quot;count&quot;: 100,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    587.2,
+    203.3,
+    456,
+    204.2,
+    419.8
+  ],
+  &quot;averageMs&quot;: 374.1,
+  &quot;minMs&quot;: 203.3,
+  &quot;spreadMs&quot;: 383.9,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(136, 202, 126); color: rgb(0, 0, 0);"><details><summary>463.76ms (min 441.60ms)</summary><pre>{
+  &quot;count&quot;: 100,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    470.2,
+    455.3,
+    441.6,
+    460.2,
+    491.5
+  ],
+  &quot;averageMs&quot;: 463.76,
+  &quot;minMs&quot;: 441.6,
+  &quot;spreadMs&quot;: 49.9,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(150, 206, 127); color: rgb(0, 0, 0);"><details><summary>496.10ms (min 486.00ms)</summary><pre>{
+  &quot;count&quot;: 100,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    486,
+    487.5,
+    502,
+    488.1,
+    516.9
+  ],
+  &quot;averageMs&quot;: 496.1,
+  &quot;minMs&quot;: 486,
+  &quot;spreadMs&quot;: 30.9,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td></tr></tbody>
+</table></body>
+    </html>
