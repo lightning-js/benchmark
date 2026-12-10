@@ -297,7 +297,7 @@ const avgMean = (values) => {
  * @param {number} factor - The mean factor.
  * @returns {string} - The RGBA background color for the given mean factor.
  */
-const computeColor = function (factor) {
+export const computeColor = function (factor) {
     if (factor < 2.0) {
       const a = factor - 1.0;
       const r = (1.0 - a) * 99 + a * 255;

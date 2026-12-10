@@ -18,7 +18,7 @@
 
 import { RendererMain } from '@lightningjs/renderer';
 import { WebGlCoreRenderer, SdfTextRenderer } from '@lightningjs/renderer/webgl';
-import { Border } from '@lightningjs/renderer/webgl/shaders';
+import { Outline } from '@lightningjs/renderer/webgl/shaders';
 
 import { colours, adjectives, nouns } from '../../shared/data.js';
 import { warmup } from '../../shared/utils/warmup.js';
@@ -407,7 +407,7 @@ if (hash === 'memory') {
     console.log('Running startup benchmark');
     runStartupBenchmark();
 } else if (hash === 'rectangles') {
-    runRendererRectangleBenchmark(renderer, rootNode, Border);
+    runRendererRectangleBenchmark(renderer, rootNode, Outline);
 } else if (hash === 'images') {
     runRendererImageBenchmark(renderer, rootNode);
 } else {
