@@ -206,6 +206,7 @@ const updateMany = (count, skip = 0) => new Promise((resolve) => {
     const element = rootNode.children[i];
     if (!element || !element.children?.[0]) continue;
     element.color = pick(colours);
+    element.dirty(); // color is a plain field in FTL — mark the rect dirty explicitly
     const child = element.children[0];
     child.text = createText({
       fontFamily: 'Ubuntu',
