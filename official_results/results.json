@@ -40,5 +40,6 @@
   "20261204 Blits 2.16.0 Renderer 3.13.0 FTL 0.16.0 Chromium 153.0.8010.12": "20261204_results_Chromium 153.0.8010.12_darwin_27.2.0_arm64.html",
   "20261210 Blits 2.18.0 Renderer 3.15.0 FTL 0.17.0 Chromium 153.0.8010.12": "20261210_results_Chromium 153.0.8010.12_darwin_27.2.0_arm64.html",
   "20261212 Blits 2.18.0 Renderer 3.15.0 FTL 0.19.0 Chromium 153.0.8010.12": "20261212_results_Chromium 153.0.8010.12_darwin_27.2.0_arm64.html",
-  "20261212 Blits undefined Renderer 3.15.0 FTL 0.17.0 Chromium 153.0.8010.12": "20261212_results_Chromium 153.0.8010.12_darwin_27.2.0_arm64.html"
+  "20261212 Blits undefined Renderer 3.15.0 FTL 0.17.0 Chromium 153.0.8010.12": "20261212_results_Chromium 153.0.8010.12_darwin_27.2.0_arm64.html",
+  "20261212 Blits undefined Renderer 3.15.0 FTL 0.18.0 Chromium 153.0.8010.12": "20261212_results_Chromium 153.0.8010.12_darwin_27.2.0_arm64_2.html"
 }
