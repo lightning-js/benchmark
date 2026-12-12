@@ -42,7 +42,7 @@ const app = renderer({
   config: {
     width: canvas.width,
     height: canvas.height,
-    uploadBudgetMs: 1000,
+    uploadBudgetMs: 0, // unlimited, matching renderer textureProcessingTimeLimit: 0
     maxTextureCount: 4096,
     maxPoolSize: 20000,
     numImageWorkers: 1
