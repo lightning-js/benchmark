@@ -2,7 +2,7 @@ import renderer from 'ftl';
 import browser from 'ftl/platform/browser';
 import webgl from 'ftl/renderer/webgl';
 import bitmapTextEngine from 'ftl/text/bitmap';
-import { BorderShader, DefaultRectShader, DefaultTextureShader, BitmapTextShader } from 'ftl/shaders';
+import { BorderShader, OutlineShader, DefaultRectShader, DefaultTextureShader, BitmapTextShader } from 'ftl/shaders';
 import { createShader } from 'ftl/shaders/create';
 
 import { adjectives, nouns } from '../../shared/data.js';
@@ -11,6 +11,10 @@ import { reportStartup } from '../../shared/utils/startup.js';
 import { run } from '../../shared/utils/run.js';
 import { runFtlRectangleBenchmark } from '../../shared/rectanglePlatformAdapters.js';
 import { runFtlImageBenchmark } from '../../shared/imagePlatformAdapters.js';
+
+const outlineShader = createShader(OutlineShader);
+outlineShader.width = 1;
+outlineShader.color = [0, 0, 0, 1];
 
 const borderShader = createShader(BorderShader);
 borderShader.width = 1;
@@ -389,7 +393,7 @@ fontLoadedPromise.then(() => {
   } else if (hash === 'startup') {
     runStartupBenchmark();
   } else if (hash === 'rectangles') {
-    runFtlRectangleBenchmark({ app, root: rootNode, signals, createElement, RectShader: BorderShader, createShader, rectShader: borderShader });
+    runFtlRectangleBenchmark({ app, root: rootNode, signals, createElement, RectShader: OutlineShader, createShader, rectShader: outlineShader });
   } else if (hash === 'images') {
     runFtlImageBenchmark({ root, createElement, createImage });
   } else {
