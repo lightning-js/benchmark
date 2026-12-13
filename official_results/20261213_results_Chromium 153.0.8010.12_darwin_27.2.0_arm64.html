@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Lightning JS Framework benchmark</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            th, td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+            th {
+                background-color: #f2f2f2;
+            }
+            h2 {
+                margin: 0;
+            }
+            p {
+                margin: 0;
+            }
+            div {
+                padding: 10px;
+            }
+            span {
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body><div>
+    <h2>Results for Lightning JS Framework benchmark</h2>
+    <p>The benchmark was run on <span>darwin 27.2.0 arm64</span> on a <span>Apple M3 Max 14 and 36.00 GB memory</span></p>
+    <p>Tests where executed on browser version: <span id="browserVersion">Chromium 153.0.8010.12</span> using PlayWright</p>
+</div><div>
+    <h2>Results</h2>
+    
+    <p>Tests are run by executing an operation and waiting for the WebGL rennder to be Idle</p>
+    <p>Results are the time in milliseconds to execute the operation</p>
+    <p>All operations are executed on 6x CPU slowdown</p>
+    <p>Startup is measured from navigation start to the first idle after rendering 1,000 nodes (fresh browser context per run, 6x CPU slowdown applied before navigation, so JS fetch/parse is included)</p><p>Rectangle rendering: average callback FPS (higher is better), 6x CPU slowdown, 1000x540 drawing area. Reported separately from the weighted operation score; expand a cell for frame-pacing and failure details.</p>
+    <p>Image loading: milliseconds from issuing the load until every texture-loaded event fired, loading 1 / 5 / 25 / 100 unique local images per slice (5 warmups + 5 samples per count, 6x CPU slowdown). Lower is better. Reported separately from the weighted operation score; expand a cell for per-sample details.</p>
+</div><table>
+
+    <thead>
+        <tr>
+            <th>
+                <b>Name</b>
+                <br>
+                Duration for...
+            </th>
+            <th>ftl 0.19.0</th><th>renderer 3.15.0</th>
+        </tr>
+
+    </thead>
+    <tbody>
+        <tr>
+            <th>
+                <b>create rows</b>
+                <div>creating 1,000 nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">33.12ms ±9.50 (1.00)</td><td style="background-color: rgb(115, 196, 125); color: rgb(0, 0, 0);">38.70ms ±18.90 (1.10)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>replace all rows</b>
+                <div>updating all 1,000 nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">24.82ms ±1.40 (1.00)</td><td style="background-color: rgb(120, 197, 125); color: rgb(0, 0, 0);">31.06ms ±19.60 (1.13)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>partial update rows</b>
+                <div>updating every 10th node for 1,000 nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">7.12ms ±0.90 (1.00)</td><td style="background-color: rgb(254, 218, 129); color: rgb(0, 0, 0);">31.02ms ±17.90 (2.28)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>select row</b>
+                <div>selecting a node at random. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">4.92ms ±0.80 (1.00)</td><td style="background-color: rgb(156, 208, 127); color: rgb(0, 0, 0);">25.56ms ±15.60 (1.37)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>swap rows</b>
+                <div>swapping 2 nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">5.24ms ±1.30 (1.00)</td><td style="background-color: rgb(134, 201, 126); color: rgb(0, 0, 0);">25.32ms ±19.30 (1.23)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>remove row</b>
+                <div>removing a node. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">5.28ms ±2.00 (1.00)</td><td style="background-color: rgb(255, 229, 131); color: rgb(0, 0, 0);">21.58ms ±16.20 (2.11)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>create many rows</b>
+                <div>creating 10,000 nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(142, 203, 126); color: rgb(0, 0, 0);">177.58ms ±13.00 (1.28)</td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">114.64ms ±14.80 (1.00)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>append rows</b>
+                <div>appending 1,000 nodes to 1,000 nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">20.06ms ±1.00 (1.00)</td><td style="background-color: rgb(252, 181, 122); color: rgb(0, 0, 0);">133.36ms ±11.60 (2.83)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>clear rows</b>
+                <div>removing all nodes. (5 warmup runs)</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">15.48ms ±2.00 (1.00)</td><td style="background-color: rgb(136, 202, 126); color: rgb(0, 0, 0);">25.62ms ±18.70 (1.24)</td>
+        </tr>
+        <tr>
+            <th>
+                <b>Overall</b>
+                <div>Average mean of all tests</div>
+            </th>
+            <td>1.03</td><td>1.59</td>
+        </tr>
+    </tbody>
+
+    <thead>
+        <tr>
+            <th>
+                <b>Name</b>
+                <br>
+                Memory for...
+            </th>
+            <th>ftl 0.19.0</th><th>renderer 3.15.0</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>
+                <b>create 20k nodes</b>
+                <div>creating 20k nodes.</div>
+            </th>
+            <td>16.58MB (created in 89.30ms)</td><td>28.62MB (created in 317.60ms)</td>
+        </tr>
+    </tbody>
+
+    <thead>
+        <tr>
+            <th>
+                <b>Name</b>
+                <br>
+                Startup for...
+            </th>
+            <th>ftl 0.19.0</th><th>renderer 3.15.0</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>
+                <b>cold startup</b>
+                <div>cold load to first frame of 1,000 nodes. Includes JS fetch/parse, font atlas and first idle. Fresh context per run.</div>
+            </th>
+            <td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);">262.24ms ±15.80 (1.00) (min 254.80ms, n=7)</td><td style="background-color: rgb(175, 213, 128); color: rgb(0, 0, 0);">390.49ms ±34.20 (1.49) (min 378.60ms, n=7)</td>
+        </tr>
+    </tbody>
+
+    <thead>
+        <tr>
+            <th>
+                <b>Name</b>
+                <br>
+                File size for...
+            </th>
+            <th>ftl 0.19.0</th><th>renderer 3.15.0</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>
+                <b>bundle size</b>
+                <div>JavaScript size of the framework</div>
+            </th>
+            <td>105.64 KB</td><td>216.15 KB</td>
+        </tr>
+    </tbody>
+<thead><tr><th>Rectangle rendering (FPS, higher is better)</th><th>ftl 0.19.0</th><th>renderer 3.15.0</th></tr></thead><tbody><tr><th>4,000 moving rectangles</th><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>119.96 FPS</summary><pre>{
+  &quot;fps&quot;: 119.95735217060833,
+  &quot;samples&quot;: [
+    119.96800854249638,
+    119.97600480285337,
+    119.92804316647529
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 119.96800854249638,
+      &quot;meterFps&quot;: 121.37084584787793,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 179,
+        &quot;medianMs&quot;: 8.399999856948853,
+        &quot;p95Ms&quot;: 9.400000095367432,
+        &quot;p99Ms&quot;: 10.200000047683716,
+        &quot;maxMs&quot;: 10.299999952316284,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 180,
+      &quot;elapsedMs&quot;: 1500.3999998569489
+    },
+    {
+      &quot;fps&quot;: 119.97600480285337,
+      &quot;meterFps&quot;: 120.55287351692635,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 179,
+        &quot;medianMs&quot;: 8.299999952316284,
+        &quot;p95Ms&quot;: 9.699999809265137,
+        &quot;p99Ms&quot;: 10,
+        &quot;maxMs&quot;: 10.299999952316284,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 180,
+      &quot;elapsedMs&quot;: 1500.2999999523163
+    },
+    {
+      &quot;fps&quot;: 119.92804316647529,
+      &quot;meterFps&quot;: 120.96515006080882,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 179,
+        &quot;medianMs&quot;: 8.299999952316284,
+        &quot;p95Ms&quot;: 9.5,
+        &quot;p99Ms&quot;: 9.600000143051147,
+        &quot;maxMs&quot;: 10.099999904632568,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 180,
+      &quot;elapsedMs&quot;: 1500.9000000953674
+    }
+  ],
+  &quot;meterFps&quot;: 120.96515006080882
+}</pre></details></td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>120.03 FPS</summary><pre>{
+  &quot;fps&quot;: 120.02997228785149,
+  &quot;samples&quot;: [
+    120.24980068712865,
+    119.94402611733233,
+    119.89609005909351
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 120.24980068712865,
+      &quot;meterFps&quot;: 121.05741106584487,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 180,
+        &quot;medianMs&quot;: 8.399999856948853,
+        &quot;p95Ms&quot;: 9.299999952316284,
+        &quot;p99Ms&quot;: 9.799999952316284,
+        &quot;maxMs&quot;: 10.099999904632568,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 181,
+      &quot;elapsedMs&quot;: 1505.2000000476837
+    },
+    {
+      &quot;fps&quot;: 119.94402611733233,
+      &quot;meterFps&quot;: 118.52393432094809,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 179,
+        &quot;medianMs&quot;: 8.299999952316284,
+        &quot;p95Ms&quot;: 9.5,
+        &quot;p99Ms&quot;: 10.099999904632568,
+        &quot;maxMs&quot;: 10.200000047683716,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 180,
+      &quot;elapsedMs&quot;: 1500.7000000476837
+    },
+    {
+      &quot;fps&quot;: 119.89609005909351,
+      &quot;meterFps&quot;: 120.08505603063362,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 179,
+        &quot;medianMs&quot;: 8.299999952316284,
+        &quot;p95Ms&quot;: 9.400000095367432,
+        &quot;p99Ms&quot;: 10.200000047683716,
+        &quot;maxMs&quot;: 10.399999856948853,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 180,
+      &quot;elapsedMs&quot;: 1501.2999999523163
+    }
+  ],
+  &quot;meterFps&quot;: 120.08505603063362
+}</pre></details></td></tr>
+<tr><th>8,000 moving rectangles</th><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>120.08 FPS</summary><pre>{
+  &quot;fps&quot;: 120.07793031885554,
+  &quot;samples&quot;: [
+    119.96001332889037,
+    119.93603411894922,
+    120.33774350872702
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 119.96001332889037,
+      &quot;meterFps&quot;: 120.07135371939364,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 179,
+        &quot;medianMs&quot;: 8.299999952316284,
+        &quot;p95Ms&quot;: 9.5,
+        &quot;p99Ms&quot;: 10.399999856948853,
+        &quot;maxMs&quot;: 10.400000095367432,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 180,
+      &quot;elapsedMs&quot;: 1500.5
+    },
+    {
+      &quot;fps&quot;: 119.93603411894922,
+      &quot;meterFps&quot;: 120.52402024429628,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 179,
+        &quot;medianMs&quot;: 8.300000190734863,
+        &quot;p95Ms&quot;: 9.5,
+        &quot;p99Ms&quot;: 10,
+        &quot;maxMs&quot;: 10.200000047683716,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 180,
+      &quot;elapsedMs&quot;: 1500.7999999523163
+    },
+    {
+      &quot;fps&quot;: 120.33774350872702,
+      &quot;meterFps&quot;: 119.44327177016572,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 180,
+        &quot;medianMs&quot;: 8.399999856948853,
+        &quot;p95Ms&quot;: 9.299999952316284,
+        &quot;p99Ms&quot;: 9.600000143051147,
+        &quot;maxMs&quot;: 10.099999904632568,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 181,
+      &quot;elapsedMs&quot;: 1504.0999999046326
+    }
+  ],
+  &quot;meterFps&quot;: 119.44327177016572
+}</pre></details></td><td style="background-color: rgb(164, 210, 127); color: rgb(0, 0, 0);"><details><summary>84.90 FPS</summary><pre>{
+  &quot;fps&quot;: 84.89649683329384,
+  &quot;samples&quot;: [
+    82.61709640357186,
+    86.09924416694052,
+    85.97314992936911
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 82.61709640357186,
+      &quot;meterFps&quot;: 83.71732899316102,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 123,
+        &quot;medianMs&quot;: 12,
+        &quot;p95Ms&quot;: 14.200000047683716,
+        &quot;p99Ms&quot;: 15.5,
+        &quot;maxMs&quot;: 16.200000047683716,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 124,
+      &quot;elapsedMs&quot;: 1500.9000000953674
+    },
+    {
+      &quot;fps&quot;: 86.09924416694052,
+      &quot;meterFps&quot;: 85.95888082152884,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 130,
+        &quot;medianMs&quot;: 11.599999904632568,
+        &quot;p95Ms&quot;: 13,
+        &quot;p99Ms&quot;: 14.5,
+        &quot;maxMs&quot;: 15.799999952316284,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 131,
+      &quot;elapsedMs&quot;: 1521.5
+    },
+    {
+      &quot;fps&quot;: 85.97314992936911,
+      &quot;meterFps&quot;: 87.26943477825475,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 129,
+        &quot;medianMs&quot;: 11.700000047683716,
+        &quot;p95Ms&quot;: 13.399999856948853,
+        &quot;p99Ms&quot;: 13.700000047683716,
+        &quot;maxMs&quot;: 13.799999952316284,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 130,
+      &quot;elapsedMs&quot;: 1512.0999999046326
+    }
+  ],
+  &quot;meterFps&quot;: 87.26943477825475
+}</pre></details></td></tr>
+<tr><th>16,000 moving rectangles</th><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>105.17 FPS</summary><pre>{
+  &quot;fps&quot;: 105.16536573985901,
+  &quot;samples&quot;: [
+    98.79981434216715,
+    106.93775166004464,
+    109.75853121736527
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 98.79981434216715,
+      &quot;meterFps&quot;: 104.32356265509073,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 148,
+        &quot;medianMs&quot;: 10.099999904632568,
+        &quot;p95Ms&quot;: 11.900000095367432,
+        &quot;p99Ms&quot;: 12.599999904632568,
+        &quot;maxMs&quot;: 13.299999952316284,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 149,
+      &quot;elapsedMs&quot;: 1508.0999999046326
+    },
+    {
+      &quot;fps&quot;: 106.93775166004464,
+      &quot;meterFps&quot;: 109.78090749473583,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 161,
+        &quot;medianMs&quot;: 9.300000190734863,
+        &quot;p95Ms&quot;: 11.099999904632568,
+        &quot;p99Ms&quot;: 11.799999952316284,
+        &quot;maxMs&quot;: 11.900000095367432,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 162,
+      &quot;elapsedMs&quot;: 1514.9000000953674
+    },
+    {
+      &quot;fps&quot;: 109.75853121736527,
+      &quot;meterFps&quot;: 113.98431342034574,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 164,
+        &quot;medianMs&quot;: 9.099999904632568,
+        &quot;p95Ms&quot;: 11.200000047683716,
+        &quot;p99Ms&quot;: 12.399999856948853,
+        &quot;maxMs&quot;: 12.700000047683716,
+        &quot;over25Ms&quot;: 0,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 165,
+      &quot;elapsedMs&quot;: 1503.3000001907349
+    }
+  ],
+  &quot;meterFps&quot;: 113.98431342034574
+}</pre></details></td><td style="background-color: rgb(253, 188, 123); color: rgb(0, 0, 0);"><details><summary>38.52 FPS</summary><pre>{
+  &quot;fps&quot;: 38.516671975097104,
+  &quot;samples&quot;: [
+    38.30422644464978,
+    38.62803862803863,
+    38.61775085260291
+  ],
+  &quot;measurements&quot;: [
+    {
+      &quot;fps&quot;: 38.30422644464978,
+      &quot;meterFps&quot;: 38.81847595354439,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 58,
+        &quot;medianMs&quot;: 26.09999990463257,
+        &quot;p95Ms&quot;: 28,
+        &quot;p99Ms&quot;: 28.100000143051147,
+        &quot;maxMs&quot;: 28.100000143051147,
+        &quot;over25Ms&quot;: 50,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 59,
+      &quot;elapsedMs&quot;: 1540.3000001907349
+    },
+    {
+      &quot;fps&quot;: 38.62803862803863,
+      &quot;meterFps&quot;: 38.527821947337266,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 57,
+        &quot;medianMs&quot;: 25.899999856948853,
+        &quot;p95Ms&quot;: 28,
+        &quot;p99Ms&quot;: 29.200000047683716,
+        &quot;maxMs&quot;: 29.200000047683716,
+        &quot;over25Ms&quot;: 43,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 58,
+      &quot;elapsedMs&quot;: 1501.5
+    },
+    {
+      &quot;fps&quot;: 38.61775085260291,
+      &quot;meterFps&quot;: 38.68331349603243,
+      &quot;framePacing&quot;: {
+        &quot;intervals&quot;: 57,
+        &quot;medianMs&quot;: 25.899999856948853,
+        &quot;p95Ms&quot;: 27.40000009536743,
+        &quot;p99Ms&quot;: 27.90000009536743,
+        &quot;maxMs&quot;: 27.90000009536743,
+        &quot;over25Ms&quot;: 47,
+        &quot;over50Ms&quot;: 0
+      },
+      &quot;frames&quot;: 58,
+      &quot;elapsedMs&quot;: 1501.8999998569489
+    }
+  ],
+  &quot;meterFps&quot;: 38.68331349603243
+}</pre></details></td></tr></tbody>
+<thead><tr><th>Image loading (ms, lower is better)</th><th>ftl 0.19.0</th><th>renderer 3.15.0</th></tr></thead><tbody><tr><th>1 image</th><td style="background-color: rgb(148, 205, 127); color: rgb(0, 0, 0);"><details><summary>21.12ms (min 4.50ms)</summary><pre>{
+  &quot;count&quot;: 1,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    7.8,
+    16.2,
+    49.7,
+    27.4,
+    4.5
+  ],
+  &quot;averageMs&quot;: 21.12,
+  &quot;minMs&quot;: 4.5,
+  &quot;spreadMs&quot;: 45.2,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>16.08ms (min 6.50ms)</summary><pre>{
+  &quot;count&quot;: 1,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    8.1,
+    7.7,
+    36.8,
+    21.3,
+    6.5
+  ],
+  &quot;averageMs&quot;: 16.08,
+  &quot;minMs&quot;: 6.5,
+  &quot;spreadMs&quot;: 30.3,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td></tr>
+<tr><th>5 images</th><td style="background-color: rgb(136, 202, 126); color: rgb(0, 0, 0);"><details><summary>49.54ms (min 36.20ms)</summary><pre>{
+  &quot;count&quot;: 5,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    48.5,
+    65.5,
+    36.8,
+    60.7,
+    36.2
+  ],
+  &quot;averageMs&quot;: 49.54,
+  &quot;minMs&quot;: 36.2,
+  &quot;spreadMs&quot;: 29.3,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>40.06ms (min 30.30ms)</summary><pre>{
+  &quot;count&quot;: 5,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    30.3,
+    44,
+    46.2,
+    38.7,
+    41.1
+  ],
+  &quot;averageMs&quot;: 40.06,
+  &quot;minMs&quot;: 30.3,
+  &quot;spreadMs&quot;: 15.9,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td></tr>
+<tr><th>25 images</th><td style="background-color: rgb(216, 225, 130); color: rgb(0, 0, 0);"><details><summary>177.32ms (min 151.70ms)</summary><pre>{
+  &quot;count&quot;: 25,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    200.9,
+    186,
+    160.9,
+    151.7,
+    187.1
+  ],
+  &quot;averageMs&quot;: 177.32,
+  &quot;minMs&quot;: 151.7,
+  &quot;spreadMs&quot;: 49.2,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>101.22ms (min 92.00ms)</summary><pre>{
+  &quot;count&quot;: 25,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    106.7,
+    92,
+    108,
+    92.4,
+    107
+  ],
+  &quot;averageMs&quot;: 101.22,
+  &quot;minMs&quot;: 92,
+  &quot;spreadMs&quot;: 16,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td></tr>
+<tr><th>100 images</th><td style="background-color: rgb(207, 222, 130); color: rgb(0, 0, 0);"><details><summary>675.48ms (min 654.20ms)</summary><pre>{
+  &quot;count&quot;: 100,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    693.5,
+    670.9,
+    667.3,
+    654.2,
+    691.5
+  ],
+  &quot;averageMs&quot;: 675.48,
+  &quot;minMs&quot;: 654.2,
+  &quot;spreadMs&quot;: 39.3,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td><td style="background-color: rgb(99, 191, 124); color: rgb(0, 0, 0);"><details><summary>399.68ms (min 341.80ms)</summary><pre>{
+  &quot;count&quot;: 100,
+  &quot;warmups&quot;: 5,
+  &quot;samples&quot;: [
+    353.3,
+    439.5,
+    341.8,
+    419.2,
+    444.6
+  ],
+  &quot;averageMs&quot;: 399.68,
+  &quot;minMs&quot;: 341.8,
+  &quot;spreadMs&quot;: 102.8,
+  &quot;failedLoads&quot;: 0
+}</pre></details></td></tr></tbody>
+</table></body>
+    </html>
